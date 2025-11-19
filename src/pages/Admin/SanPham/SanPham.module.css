@@ -1,0 +1,392 @@
+.crudPage {
+  /* Layout này sẽ nằm trong .content của AdminLayout */
+}
+
+/* --- Header của Trang --- */
+.pageHeader {
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+/* Nút Thêm Mới Rực Rỡ */
+.addButton {
+  background: var(--primary-red, #e73030);
+  border-color: var(--primary-red, #e73030);
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(231, 48, 48, 0.3);
+  transition: all 0.3s ease;
+}
+.addButton:hover {
+  background: var(--dark-red, #a10000) !important;
+  border-color: var(--dark-red, #a10000) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 48, 48, 0.4);
+}
+
+/* --- Thanh Lọc & Tìm kiếm --- */
+.filterControls {
+  margin-bottom: 24px;
+  background: #fdfdfd;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.filterControls > :global(.ant-row) {
+  margin-bottom: 16px;
+}
+.filterControls > :global(.ant-row):last-child {
+  margin-bottom: 0;
+}
+
+.filterInput :global(.ant-input),
+.filterInput :global(.ant-input-number),
+.filterInput :global(.ant-select-selector),
+.filterInput :global(.ant-input-search-button) {
+  border-radius: 6px !important;
+}
+.filterInput :global(.ant-input-number-group-addon) {
+  border-radius: 0 6px 6px 0 !important;
+}
+.filterInput:global(.ant-input-search:focus-within .ant-input-affix-wrapper) {
+  border-color: var(--primary-red, #e73030) !important;
+  box-shadow: 0 0 0 2px rgba(231, 48, 48, 0.1);
+}
+.filterInput:global(.ant-select:focus-within .ant-select-selector),
+.filterInput:global(.ant-input-number:focus-within) {
+  border-color: var(--primary-red, #e73030) !important;
+  box-shadow: 0 0 0 2px rgba(231, 48, 48, 0.1);
+}
+
+/* =================================== */
+/* === CSS MỚI CHO GIAO DIỆN CARD === */
+/* =================================== */
+
+.productGrid {
+  /* CSS cho <Row gutter> đã xử lý khoảng cách */
+}
+
+.productCard {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  /* Quan trọng: Card có chiều cao cố định */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.productCard:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 0 6px 2px rgba(255, 7, 7, 0.4), 0 8px 10px rgba(0, 0, 0, 0.08);
+}
+
+.productCard :global(.ant-card-cover) {
+  padding: 10px;
+}
+.productCard :global(.ant-card-body) {
+  padding: 16px;
+  flex: 1; /* Đẩy action (nút) xuống dưới */
+  display: flex;
+  flex-direction: column;
+}
+.productCard :global(.ant-card-meta) {
+  flex: 1; /* Đẩy action (nút) xuống dưới */
+}
+.productCard :global(.ant-card-actions) {
+  background: #f9fafb; /* Nền xám nhạt cho nút */
+  border-top: 1px solid #f0f0f0;
+}
+.productCard :global(.ant-card-actions > li) {
+  font-size: 16px;
+  color: #6b7280;
+}
+.productCard :global(.ant-card-actions > li:hover) {
+  color: #1890ff;
+}
+
+.nametxt {
+  /* 1. Thiết lập font (giống style cũ của bạn) */
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+
+  /* 2. Logic giới hạn 2 dòng (quan trọng) */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2; /* 👈 Giới hạn 2 dòng */
+  -webkit-box-orient: vertical;
+  cursor: pointer;
+
+  /* 3. Đặt chiều cao = (2 * line-height) để giữ layout ổn định */
+  line-height: 1.5em; /* (1.5 lần cỡ chữ) */
+  height: 3em; /* (1.5em * 2 dòng = 3em) */
+}
+
+.cardImageWrapper {
+  width: 100%;
+  height: 200px; /* Chiều cao cố định */
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+.cardImageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Hiển thị toàn bộ ảnh */
+  background: #fff;
+}
+
+.statusTag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+.discountTag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* Nội dung Card */
+.cardDescription {
+  /* không cần css */
+}
+
+/* Hàng giá */
+.priceRow {
+  margin-bottom: 8px;
+}
+.newPrice {
+  color: var(--primary-red, #e73030);
+  font-size: 18px;
+  font-weight: bold;
+}
+.oldPrice {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+/* Hàng thông tin (Thương hiệu, Tồn kho...) */
+.infoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #555;
+}
+.infoRow b {
+  color: #333;
+}
+
+.productMaSP {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* Phân trang */
+.paginationWrapper {
+  margin-top: 32px;
+  text-align: center; /* Căn giữa phân trang */
+}
+
+/* --- CSS CHO MODAL (CKEditor, Upload...) --- */
+
+:global(.ck-editor__editable_inline) {
+  min-height: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+:global(.ant-upload-list-item-name) {
+  font-weight: 500;
+  color: #1890ff;
+}
+.iconsize {
+  font-size: 20px !important;
+}
+.xanh {
+  color: #1890ff !important;
+}
+.txtHapDan {
+  font-size: 13px !important;
+  color: red;
+}
+.promoButton,
+.promoButtonActive {
+  transition: color 0.3s;
+  font-size: 20px !important;
+}
+.promoButton:hover {
+  color: #faad14 !important; /* Màu vàng cam */
+}
+.promoButtonActive {
+  color: #faad14 !important; /* Màu vàng cam */
+}
+/* ========================================= */
+/* 🤖 AI SECTION STYLING FOR PRODUCT */
+/* ========================================= */
+
+.aiSectionProduct {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 2px dashed #667eea;
+  transition: all 0.3s ease;
+}
+
+.aiSectionProduct:hover {
+  border-color: #764ba2;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.aiSectionTitle {
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.aiPromptInput {
+  margin-bottom: 0 !important;
+  border-radius: 8px !important;
+  border: 1.5px solid #d9d9d9 !important;
+  transition: all 0.3s ease;
+}
+
+.aiPromptInput:hover {
+  border-color: #667eea !important;
+}
+
+.aiPromptInput:focus {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* AI Preview Box */
+.aiPreviewBox {
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.aiPreviewBox::-webkit-scrollbar {
+  width: 6px;
+}
+
+.aiPreviewBox::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.aiPreviewBox::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.aiPreviewBox::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.aiPreviewHeader {
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.aiPreviewContent {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.aiPreviewContent h1,
+.aiPreviewContent h2,
+.aiPreviewContent h3,
+.aiPreviewContent h4 {
+  color: #222;
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.aiPreviewContent h2 {
+  font-size: 20px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 8px;
+}
+
+.aiPreviewContent h3 {
+  font-size: 16px;
+  color: #667eea;
+}
+
+.aiPreviewContent p {
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+.aiPreviewContent ul,
+.aiPreviewContent ol {
+  margin-left: 24px;
+  margin-bottom: 12px;
+}
+
+.aiPreviewContent li {
+  margin-bottom: 8px;
+}
+
+.aiPreviewContent strong {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.aiPreviewContent em {
+  color: #764ba2;
+  font-style: italic;
+}
+
+.aiPreviewContent a {
+  color: #667eea;
+  text-decoration: underline;
+}
+
+.aiPreviewContent a:hover {
+  color: #764ba2;
+}
+
+/* Animation cho AI section */
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aiPreviewBox {
+  animation: slideInFromTop 0.3s ease;
+}

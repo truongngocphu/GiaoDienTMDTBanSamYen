@@ -1,0 +1,96 @@
+/* Lấy màu đỏ từ các component trước */
+:root {
+  --primary-red: #f03f3f;
+  --dark-red: #d31111;
+}
+
+/* Tùy chỉnh Modal Wrapper */
+.modalWrapper :global(.ant-modal-content) {
+  border-radius: 12px;
+  overflow: hidden; /* Quan trọng để bo góc Tabs */
+}
+
+.modalWrapper :global(.ant-modal-body) {
+  padding: 0;
+}
+
+/* Tùy chỉnh Tabs */
+.tabs {
+  /* Không cần CSS gì thêm ở đây, 
+     nhưng dùng để ghi đè nếu cần 
+  */
+}
+
+/* Tùy chỉnh thanh Nav của Tabs */
+.modalWrapper :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+  background-color: #f9f9f9; /* Nền xám nhẹ cho thanh tab */
+}
+
+/* Tùy chỉnh các Tab (Đăng nhập, Đăng ký) */
+.modalWrapper :global(.ant-tabs-tab) {
+  font-size: 18px;
+  font-weight: 600;
+  color: #888;
+  padding: 16px 24px;
+  margin: 0 !important;
+  transition: all 0.3s ease;
+}
+
+.modalWrapper :global(.ant-tabs-tab:hover) {
+  color: #555;
+}
+
+/* Tùy chỉnh Tab đang được chọn (Active) */
+.modalWrapper :global(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: var(--dark-red) !important;
+}
+
+/* Tùy chỉnh gạch chân Active */
+.modalWrapper :global(.ant-tabs-ink-bar) {
+  background: var(--dark-red);
+  height: 3px !important;
+}
+
+/* Container chứa Form */
+.formContainer {
+  padding: 32px;
+}
+
+/* Nút Submit (Đăng nhập/Đăng ký) */
+.submitButton {
+  background: var(--dark-red);
+  border-color: var(--dark-red);
+  height: 48px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.submitButton:hover {
+  background: var(--primary-red) !important;
+  border-color: var(--primary-red) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Link quên mật khẩu */
+.formForgot {
+  float: right;
+  color: var(--primary-red);
+  font-weight: 500;
+}
+.formForgot:hover {
+  color: var(--dark-red);
+  text-decoration: underline;
+}
+
+/* Responsive cho Form */
+@media (max-width: 767px) {
+  .formContainer {
+    padding: 24px 16px; /* Giảm padding trên mobile */
+  }
+  .modalWrapper :global(.ant-tabs-tab) {
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+}

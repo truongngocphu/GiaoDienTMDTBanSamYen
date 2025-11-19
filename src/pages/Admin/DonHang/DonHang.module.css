@@ -1,0 +1,228 @@
+:root {
+  --primary-color: #a10000;
+  --border-color: #f0f0f0;
+  --bg-light: #fafafa;
+  --text-primary: #333;
+  --text-secondary: #777;
+}
+
+/* --- Bố cục chính --- */
+.wrapper {
+  padding: 24px;
+  background-color: #ffffff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ✅ === CSS CHO KHUNG LỌC === */
+.filterCard {
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.filterCard :global(.ant-form-item) {
+  margin-bottom: 16px;
+}
+.filterCard :global(.ant-card-body) {
+  padding-bottom: 16px !important;
+}
+/* ========================== */
+
+.tableWrapper {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* --- Tùy chỉnh Bảng (Table) --- */
+.table :global(.ant-table-thead > tr > th) {
+  background-color: var(--bg-light);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.table :global(.ant-table-tbody > tr:hover > td) {
+  background-color: var(--primary-color-light, #fff2f2);
+}
+
+.table :global(.ant-table-cell-fix-right) {
+  background: #fff;
+}
+.table :global(.ant-table-cell-fix-right:hover) {
+  background: var(--primary-color-light, #fff2f2);
+}
+
+.customerInfoCell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+/* ================================== */
+/* === Giao diện Drawer "Invoice" === */
+/* ================================== */
+
+.drawer :global(.ant-drawer-header) {
+  border-bottom: 1px solid var(--border-color);
+}
+.drawer :global(.ant-drawer-title) {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.drawer :global(.ant-drawer-body) {
+  padding: 0;
+}
+
+.orderDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Tóm tắt cấp cao (ở trên cùng) */
+.orderSummary {
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg-light);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.summaryItem :global(.ant-tag) {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Tiêu đề chung cho các mục */
+.drawerSectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+/* 2. Thông tin khách hàng (Dạng lưới 2 cột) */
+.customerInfo {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+.infoGrid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+}
+.infoGrid :global(.ant-typography) {
+  margin: 0;
+}
+
+/* 3. Danh sách sản phẩm (Kiểu bảng) */
+.productsList {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.productsListHeader {
+  display: grid;
+  grid-template-columns: 1fr 80px 100px;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.productsListHeader span:nth-child(2),
+.productsListHeader span:nth-child(3) {
+  text-align: right;
+}
+
+.productItem {
+  display: grid;
+  grid-template-columns: 1fr 80px 100px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+}
+.productItem:not(:last-child) {
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.productDetails {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.productDetails img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+.name {
+  font-weight: 500;
+  line-height: 1.4;
+}
+.qty {
+  text-align: right;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.price {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 4. Tổng kết tiền */
+.summary {
+  padding: 24px;
+  background: var(--bg-light);
+}
+.summary p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 2px solid var(--border-color);
+}
+.totalPrice {
+  color: var(--primary-color);
+  font-size: 20px;
+}
+
+.addButton {
+  background: var(--primary-red, #e73030) !important;
+  border-color: var(--primary-red, #e73030) !important;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(231, 48, 48, 0.3);
+  transition: all 0.3s ease;
+  color: white;
+}
+.addButton:hover {
+  background: var(--dark-red, #a10000) !important;
+  border-color: var(--dark-red, #a10000) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 48, 48, 0.4);
+}

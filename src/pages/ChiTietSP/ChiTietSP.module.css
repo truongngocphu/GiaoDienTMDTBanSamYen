@@ -1,0 +1,1444 @@
+/* --- Wrapper & Container --- */
+.wrapper {
+  background-color: #f5f5f5;
+  padding: 32px 0;
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  animation: fadeIn 0.4s ease;
+}
+
+.breadcrumbs a {
+  color: #2b499b; /* màu chủ đạo xanh đậm */
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.breadcrumbs a:hover {
+  color: #a10000; /* màu khi hover */
+  text-decoration: underline;
+}
+
+/* Icon phân tách "/" hoặc dùng pseudo element */
+.breadcrumbs a::after {
+  content: "›";
+  color: #999;
+  margin: 0 6px;
+  font-weight: 400;
+}
+
+.breadcrumbs a:last-of-type::after {
+  content: "";
+}
+
+/* Mục cuối cùng (tên sản phẩm) */
+.breadcrumbs span,
+.breadcrumbs .current {
+  color: #333;
+  font-weight: 600;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .breadcrumbs {
+    font-size: 14px;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 0 10px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 1. Gallery Sản phẩm --- */
+.galleryWrapper {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.mainImageWrapper {
+  position: relative;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.mainImageSlide img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.mainImageSlide img:hover {
+  transform: scale(1.03);
+}
+
+.discountBadge {
+  font-weight: bold;
+}
+
+.thumbnailWrapper {
+  margin-top: 12px;
+  padding: 0 20px;
+}
+
+.thumbItem {
+  padding: 4px;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.thumbImg:hover {
+  border-color: #f03f3f;
+  transform: scale(1.05);
+}
+
+.activeThumb {
+  border-color: #f03f3f !important;
+  transform: scale(1.05);
+}
+
+/* --- 2. Thông tin Sản phẩm --- */
+.productTitle {
+  font-size: 26px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.3;
+}
+.metaInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px; /* Khoảng cách 10px dọc, 20px ngang */
+  font-size: 14px;
+  color: #555;
+  margin: 10px 0;
+}
+.metaInfo a {
+  color: #a10000;
+  text-decoration: none;
+}
+.inStock {
+  color: #e73030;
+  font-weight: 500;
+}
+.inConHang {
+  color: #00a31b;
+  font-weight: 500;
+}
+
+.priceBox {
+  background: #f0f8ff; /* Nền xanh nhạt như trong ảnh */
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+.oldPrice {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 16px;
+}
+.newPrice {
+  color: #e73030;
+  font-size: 28px;
+  font-weight: bold;
+  display: block;
+}
+.savePrice {
+  color: #555;
+  font-size: 14px;
+}
+
+.shortDesc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #444;
+  margin: 20px 0;
+  padding-left: 20px;
+}
+
+/* Khuyến mãi */
+.promoBox {
+  background: #fff8e6; /* Nền vàng nhạt */
+  border: 1px solid #ffecd1;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 0;
+}
+.promoTitle {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffa900; /* Màu vàng cam */
+  margin-bottom: 10px;
+}
+.promoBox ul {
+  padding-left: 20px;
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Nút Mua */
+.actionBox {
+  display: flex;
+  gap: 15px;
+  margin: 24px 0;
+}
+.quantityInput {
+  width: 80px;
+}
+.buyButton {
+  background-color: #a10000;
+  border-color: #a10000;
+  font-weight: bold;
+  flex: 1;
+  padding: 20px;
+}
+.buyButton:hover {
+  background-color: #c70b0b !important;
+  border-color: #c70b0b !important;
+}
+
+/* 3 Cam kết (ĐÃ SỬA) */
+.serviceBar {
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+.serviceItem {
+  font-size: 14px;
+  color: #555;
+  display: flex;
+  align-items: center;
+}
+/* Thêm style cho icon (màu xanh như ảnh) */
+.serviceItem :global(.anticon) {
+  color: #1890ff;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* --- 3. Tabs Mô tả --- */
+.descriptionWrapper {
+  padding-top: 20px;
+}
+.descriptionTabs :global(.ant-tabs-tab) {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 20px !important;
+}
+.descriptionTabs :global(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: #a10000 !important;
+}
+.descriptionTabs :global(.ant-tabs-ink-bar) {
+  background: #a10000 !important;
+}
+
+.tabContent {
+  padding-left: 24px;
+}
+.tabContent h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+.tabContent p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Hiệu ứng "Xem thêm" cho mô tả */
+.expandableContent {
+  max-height: 400px;
+  overflow: hidden;
+  transition: max-height 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+  position: relative;
+}
+.expandableContent::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.expanded {
+  max-height: 3000px; /* đủ lớn cho nội dung dài */
+}
+
+.expanded::after {
+  opacity: 0;
+}
+
+.expandButton {
+  margin-top: 16px;
+  border: 1px solid #ddd;
+  color: #444;
+  background: #fff;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.expandButton:hover {
+  border-color: #a10000;
+  color: #a10000;
+}
+
+.expandButton :global(.anticon) {
+  transition: transform 0.4s ease;
+}
+
+.expanded + .expandButton :global(.anticon) {
+  transform: rotate(180deg);
+}
+
+.expandableContent.expanded {
+  max-height: 1000px;
+}
+
+/* .expandableContent.expanded + .expandButton :global(.anticon) {
+  transform: rotate(180deg);
+} */
+
+/* --- 4. Đánh giá --- */
+.sectionTitle {
+  font-size: 30px !important;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(90deg, #a10000, #4a0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.sectionTitle::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #a10000, #ff5656);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.reviewSummary {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 24px;
+}
+.summaryLeft {
+  text-align: center;
+}
+.averageRating {
+  font-size: 48px;
+  font-weight: bold;
+  color: #333;
+}
+.totalRating {
+  font-size: 24px;
+  color: #888;
+  margin-left: 4px;
+}
+.summaryLeft :global(.ant-rate) {
+  font-size: 28px;
+  display: block;
+}
+.summaryLeft p {
+  font-size: 14px;
+  color: #888;
+  margin-top: 8px;
+}
+.summaryRight .progressItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.progressItem :global(.ant-rate) {
+  font-size: 12px;
+  width: 90px;
+}
+.progressItem :global(.ant-progress) {
+  flex: 1;
+}
+.progressItem span {
+  font-size: 14px;
+  color: #555;
+  width: 40px;
+}
+
+/* --- THÊM MỚI: Form đánh giá --- */
+.reviewForm {
+  margin-top: 32px;
+  padding: 24px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+.reviewFormTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 16px 0;
+}
+.reviewForm :global(.ant-form-item-label label) {
+  font-weight: 500;
+}
+.submitReviewButton {
+  background: #a10000;
+  border-color: #a10000;
+  font-weight: 500;
+}
+.submitReviewButton:hover {
+  background: #c70b0b !important;
+  border-color: #c70b0b !important;
+}
+
+/* Danh sách review (thêm border-top) */
+.reviewList {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #f0f0f0; /* Ngăn cách form và list */
+}
+
+/* Cấu trúc item review (thay thế Comment) */
+.reviewItem {
+  padding: 24px 0;
+  border-bottom: 1px solid #f0f0f0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.6s ease-out forwards;
+}
+.reviewItem:first-child {
+  padding-top: 0;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.reviewAuthorInfo {
+  display: flex;
+  flex-direction: column;
+}
+.reviewAuthorName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+.reviewDate {
+  font-size: 13px;
+  color: #888;
+}
+.reviewContent {
+  padding-left: 52px; /* Thụt lề = avatar(40) + gap(12) */
+}
+.reviewContent :global(.ant-rate) {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+.reviewContent p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.reviewFooter {
+  text-align: center;
+  margin-top: 24px;
+}
+.seeMoreButton {
+  border: 1px solid #ddd;
+  font-weight: 500;
+}
+.seeMoreButton:hover {
+  color: #a10000;
+  border-color: #a10000;
+}
+
+/* --- Responsive chung --- */
+@media (max-width: 991px) {
+  .card {
+    padding: 24px;
+  }
+  .descriptionTabs {
+    tab-position: top !important;
+  }
+  .tabContent {
+    padding-left: 0;
+  }
+}
+@media (max-width: 767px) {
+  .card {
+    padding: 16px;
+  }
+  .productTitle {
+    font-size: 20px;
+  }
+  .newPrice {
+    font-size: 24px;
+  }
+  .actionBox {
+    flex-direction: column;
+  }
+  .quantityInput {
+    width: 100%;
+  }
+  .summaryLeft {
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 24px;
+  }
+  .reviewContent {
+    padding-left: 0;
+    margin-top: 10px;
+  }
+}
+
+/* --- Công dụng sản phẩm --- */
+.congDungBox {
+  margin-top: 20px;
+  background: #fff8f8;
+  border: 1px solid #ffdede;
+  border-radius: 8px;
+  padding: 10px 20px;
+  box-shadow: 0 2px 8px rgba(240, 63, 63, 0.05);
+  animation: fadeIn 0.3s ease;
+}
+
+.congDungTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #d31111;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.congDungList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.congDungItem {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  color: #333;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.congDungItem:hover {
+  color: #d31111;
+  transform: translateX(4px);
+}
+
+.icon {
+  color: #d31111;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Khuyến mãi được áp dụng --- */
+.promoBox {
+  background: #fff8f0;
+  border: 1px solid #ffe3c2;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(255, 183, 77, 0.15);
+  animation: fadeIn 0.3s ease;
+}
+
+.promoTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: #d97706; /* vàng cam đậm */
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promoTitle :global(.anticon) {
+  font-size: 20px;
+  color: #f59e0b; /* vàng tươi hơn */
+}
+
+.promoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.promoList li {
+  /* background: #fff; */
+  border: 1px dashed #ffd28a;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  color: #333;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.promoList li::before {
+  content: "🎁";
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.promoList li:hover {
+  background: #fff4e0;
+  transform: translateX(3px);
+}
+
+/* Hiệu ứng vào */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeletonCard {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 32px;
+  margin-bottom: 24px;
+  animation: fadeIn 0.5s ease;
+}
+
+.skeletonImage {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #fafafa 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loadingShimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+@keyframes loadingShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* --- Responsive cho phần mô tả --- */
+@media (max-width: 991px) {
+  .descriptionTabs :global(.ant-tabs-nav) {
+    margin-bottom: 10px;
+  }
+  .descriptionTabs :global(.ant-tabs-tab) {
+    font-size: 15px;
+    padding: 10px 14px !important;
+  }
+  .tabContent {
+    padding-left: 0;
+  }
+  .expandableContent {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 767px) {
+  .descriptionWrapper {
+    padding-top: 10px;
+  }
+
+  /* Tabs chuyển sang top dạng scroll ngang */
+  .descriptionTabs :global(.ant-tabs-nav-list) {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none; /* Ẩn thanh cuộn Firefox */
+  }
+  .descriptionTabs :global(.ant-tabs-nav-list::-webkit-scrollbar) {
+    display: none; /* Ẩn thanh cuộn Chrome/Safari */
+  }
+
+  .descriptionTabs :global(.ant-tabs-tab) {
+    flex-shrink: 0;
+    padding: 10px 16px !important;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Nội dung mô tả co giãn mềm */
+  .expandableContent {
+    max-height: 250px;
+    overflow: hidden;
+    transition: max-height 0.6s ease;
+  }
+
+  .expandableContent.expanded {
+    max-height: 2000px;
+  }
+
+  .expandButton {
+    width: 100%;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 10px 0;
+  }
+
+  .tabContent h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .tabContent p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+/* --- Mô tả chi tiết sản phẩm (CKEditor render) --- */
+.tabContent {
+  padding-left: 24px;
+  color: #333;
+  line-height: 1.7;
+}
+
+.tabContent h3,
+.tabContent h4 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.tabContent p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #444;
+}
+
+/* ✅ Ảnh trong mô tả chi tiết */
+.tabContent img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 16px auto; /* căn giữa ảnh */
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+/* Hiệu ứng hover cho ảnh */
+.tabContent img:hover {
+  transform: scale(1.02);
+}
+
+/* Nếu có video nhúng */
+.tabContent iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+/* Responsive cho ảnh mô tả */
+@media (max-width: 991px) {
+  .tabContent {
+    padding-left: 0;
+  }
+
+  .tabContent img {
+    max-width: 95%;
+    border-radius: 8px;
+  }
+}
+
+/* 📱 Trên mobile nhỏ */
+@media (max-width: 767px) {
+  .tabContent {
+    padding: 0 10px;
+  }
+
+  .tabContent h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .tabContent p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .tabContent img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 10px 0;
+    box-shadow: none; /* cho nhẹ hơn trên mobile */
+  }
+
+  .tabContent iframe {
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+  }
+}
+
+/* --- Form đánh giá đẹp hơn --- */
+.reviewForm {
+  margin-top: 32px;
+  padding: 24px;
+  background: #fffaf0;
+  border-radius: 8px;
+  border: 1px solid #ffe7b3;
+  box-shadow: 0 2px 8px rgba(255, 166, 0, 0.08);
+  transition: all 0.3s ease;
+}
+.reviewForm:hover {
+  transform: translateY(-2px);
+}
+.reviewFormTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #d97706;
+  margin-bottom: 16px;
+}
+.submitReviewButton {
+  background: #a10000;
+  border-color: #a10000;
+  font-weight: 600;
+}
+.submitReviewButton:hover {
+  background: #c70b0b !important;
+  border-color: #c70b0b !important;
+}
+
+/* --- Danh sách đánh giá (có border và animation) --- */
+.reviewList {
+  margin-top: 30px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+}
+
+.reviewItem {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.5s ease-out;
+}
+.reviewAuthorName {
+  font-weight: 600;
+  color: #333;
+}
+.reviewDate {
+  color: #999;
+  font-size: 13px;
+}
+.reviewContent p {
+  color: #444;
+  line-height: 1.6;
+  font-size: 15px;
+}
+.reviewFooter {
+  text-align: center;
+  margin-top: 16px;
+}
+.seeMoreButton {
+  border: 1px solid #ddd;
+  font-weight: 500;
+}
+.seeMoreButton:hover {
+  color: #a10000;
+  border-color: #a10000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 4. ĐÁNH GIÁ SẢN PHẨM (CSS ĐÃ TỐI ƯU) --- */
+
+.reviewWrapper {
+  margin-top: 32px;
+}
+
+.sectionTitle {
+  font-size: 24px !important;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+/* --- Tổng quan --- */
+.reviewSummary {
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 24px;
+  background: #fffdfa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 32px;
+  /* Thêm hiệu ứng xuất hiện */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInItem 0.6s ease-out forwards;
+}
+
+.summaryLeft {
+  text-align: center;
+}
+
+.averageRating {
+  font-size: 4rem; /* 👈 To, rõ ràng */
+  font-weight: 700;
+  color: #a10000;
+  line-height: 1.1;
+  display: block;
+}
+
+.totalRating {
+  font-size: 1.2rem; /* 👈 */
+  color: #777; /* 👈 Xám nhạt */
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.summaryLeft :global(.ant-rate) {
+  font-size: 24px; /* 👈 Rõ ràng hơn */
+  margin-top: 8px;
+  display: block;
+}
+
+.summaryLeft p {
+  font-size: 15px; /* 👈 */
+  color: #777; /* 👈 */
+  margin-top: 8px;
+}
+
+.summaryRight {
+  padding-right: 16px;
+}
+
+/* === BẮT ĐẦU KHỐI SỬA LỖI === */
+.progressItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+
+  /* CSS cho hiệu ứng animation (từ JSX) */
+  opacity: 0;
+  transform: translateX(20px);
+  animation: fadeInItem 0.5s ease-out forwards;
+}
+
+/* 🌟 Hiệu ứng hover (giảm độ dịch chuyển cho tinh tế hơn) */
+.progressItem:hover {
+  background-color: #fdfaf5;
+  transform: translateX(5px);
+}
+
+/* ✅ SỬA LỖI: CSS cho component Rate */
+.progressItem :global(.ant-rate) {
+  font-size: 12px;
+  color: #fadb14;
+  min-width: 90px; /* 👈 Dùng min-width thay vì width */
+  flex-shrink: 0; /* 👈 Không cho co lại */
+  line-height: 1; /* 👈 Đảm bảo chiều cao chuẩn */
+  white-space: nowrap; /* 👈 Ngăn sao xuống hàng */
+}
+
+/* ✅ BỔ SUNG: Ép các ngôi sao phải nằm ngang */
+.progressItem :global(.ant-rate-inner) {
+  display: flex !important;
+  flex-direction: row !important; /* 👈 QUAN TRỌNG: Ép nằm ngang */
+}
+
+/* ✅ BỔ SUNG: Đảm bảo khoảng cách sao */
+.progressItem :global(.ant-rate-star) {
+  margin-right: 4px !important;
+}
+/* Hết phần sửa lỗi */
+
+.progressItem :global(.ant-progress) {
+  flex: 1; /* 👈 Tự động chiếm phần còn lại */
+}
+
+/* 🌟 Bo góc cho thanh progress */
+.progressItem :global(.ant-progress-bg) {
+  border-radius: 5px !important;
+  height: 10px !important; /* 👈 Thống nhất độ cao */
+}
+.progressItem :global(.ant-progress-inner) {
+  border-radius: 5px !important;
+  background-color: #f0f0f0; /* 👈 Màu nền của thanh */
+}
+
+.progressPercent {
+  font-size: 14px;
+  color: #333;
+  min-width: 45px;
+  font-weight: 600;
+  text-align: right;
+}
+/* === KẾT THÚC KHỐI SỬA LỖI === */
+
+/* --- Form đánh giá --- */
+.reviewForm {
+  background: #fff8f0;
+  border: 1px solid #ffe5b4;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 32px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 166, 0, 0.08);
+}
+
+.reviewForm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 166, 0, 0.12);
+}
+
+.reviewFormTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #d97706; /* Màu cam vàng */
+  margin-bottom: 12px;
+}
+
+.reviewForm :global(.ant-form-item-label label) {
+  font-weight: 500;
+}
+
+.submitReviewButton {
+  background-color: #a10000;
+  border-color: #a10000;
+  font-weight: 600;
+}
+.submitReviewButton:hover {
+  background-color: #c70b0b !important;
+  border-color: #c70b0b !important;
+}
+
+/* --- Danh sách đánh giá --- */
+.reviewList {
+  margin-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+}
+
+.noReviewText {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+  padding: 32px 0;
+  font-size: 15px;
+}
+
+.reviewItem {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 24px 0;
+
+  /* ✅ CSS cho hiệu ứng animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInItem 0.5s ease-out forwards;
+}
+
+.reviewItem:last-child {
+  border-bottom: none;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.reviewAuthorInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewAuthorName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.reviewDate {
+  font-size: 13px;
+  color: #888;
+}
+
+.reviewContent {
+  padding-left: 52px; /* Thụt lề = avatar(40) + gap(12) */
+}
+
+.reviewContent :global(.ant-rate) {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.reviewContent p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.7;
+  margin: 0;
+  white-space: pre-wrap; /* Giữ định dạng xuống dòng của người dùng */
+}
+
+/* --- Keyframe cho animation --- */
+@keyframes fadeInItem {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    transform: translateX(0); /* 👈 Reset cho cả 2 chiều */
+  }
+}
+
+/* --- Responsive cho phần đánh giá --- */
+@media (max-width: 767px) {
+  .reviewSummary {
+    padding: 20px;
+  }
+  .summaryLeft {
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 24px;
+    margin-bottom: 20px;
+  }
+  .averageRating {
+    font-size: 3rem; /* 👈 Điều chỉnh cho mobile */
+  }
+  .totalRating {
+    font-size: 1rem;
+  }
+  .reviewContent {
+    padding-left: 0; /* Trên mobile, bỏ thụt lề */
+    margin-top: 10px;
+  }
+  .reviewForm {
+    padding: 16px;
+  }
+  .progressItem :global(.ant-rate) {
+    width: 80px;
+  }
+  .progressPercent {
+    min-width: 35px;
+  }
+  /* 👈 Tắt hiệu ứng hover dịch chuyển trên mobile */
+  .progressItem:hover {
+    transform: translateX(0);
+  }
+}
+/* === BẮT ĐẦU KHỐI SỬA LỖI === */
+.progressItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+
+  /* CSS cho hiệu ứng animation (từ JSX) */
+  opacity: 0;
+  transform: translateX(20px);
+  animation: fadeInItem 0.5s ease-out forwards;
+}
+
+.progressItem:hover {
+  background-color: #fdfaf5;
+  transform: translateX(5px);
+}
+
+/* ✅ THAY THẾ TOÀN BỘ KHỐI :global(.ant-rate) CŨ BẰNG KHỐI NÀY */
+.progressLabel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Căn phải cho số và sao */
+  gap: 4px;
+  min-width: 90px;
+  flex-shrink: 0;
+  font-weight: 600;
+  font-size: 14px;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+/* ✅ CSS CHO ICON SAO TRONG NHÃN */
+.progressLabel :global(.anticon-star) {
+  color: #fadb14;
+  font-size: 13px;
+}
+/* Hết phần thay thế */
+
+.progressItem :global(.ant-progress) {
+  flex: 1; /* 👈 Tự động chiếm phần còn lại */
+}
+
+/* 🌟 Bo góc cho thanh progress */
+.progressItem :global(.ant-progress-bg) {
+  border-radius: 5px !important;
+  height: 10px !important; /* 👈 Thống nhất độ cao */
+}
+.progressItem :global(.ant-progress-inner) {
+  border-radius: 5px !important;
+  background-color: #f0f0f0; /* 👈 Màu nền của thanh */
+}
+
+.progressPercent {
+  font-size: 14px;
+  color: #333;
+  min-width: 45px;
+  font-weight: 600;
+  text-align: right;
+}
+/* === KẾT THÚC KHỐI SỬA LỖI === */
+/* --- CSS này đã có trong file của bạn --- */
+.reviewFooter {
+  text-align: center;
+  margin-top: 16px;
+}
+.seeMoreButton {
+  border: 1px solid #ddd;
+  font-weight: 500;
+}
+.seeMoreButton:hover {
+  color: #a10000;
+  border-color: #a10000;
+}
+.reviewContent {
+  margin-top: 8px;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #333;
+  word-break: break-word;
+}
+
+/* Xử lý nội dung HTML bên trong */
+.reviewContent p {
+  margin: 6px 0;
+}
+
+/* Tất cả ảnh trong nội dung */
+.reviewContent img {
+  max-width: 100%; /* không vượt khung */
+  height: auto; /* giữ nguyên tỷ lệ */
+  border-radius: 6px; /* bo góc đẹp */
+  margin: 6px 0;
+  display: block; /* xuống dòng đẹp */
+}
+
+/* Nếu có video nhúng */
+.reviewContent video {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 6px 0;
+}
+
+/* Nếu có iframe (ví dụ embed youtube) */
+.reviewContent iframe {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 6px 0;
+}
+
+/* Link trong bình luận */
+.reviewContent a {
+  color: #1677ff;
+  text-decoration: underline;
+}
+
+/* =============================================
+   EXPANDABLE CONTENT - FIXED VERSION
+   ============================================= */
+
+.expandableContent {
+  position: relative;
+  max-height: 600px; /* Chiều cao mặc định khi thu gọn */
+  overflow: hidden;
+  transition: max-height 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Gradient phủ khi thu gọn */
+.expandableContent::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.9),
+    #fff
+  );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  opacity: 1;
+}
+
+/* Khi mở rộng */
+.expandableContent.expanded {
+  max-height: none !important; /* ← Bỏ giới hạn chiều cao */
+  overflow: visible !important;
+}
+
+/* Ẩn gradient khi mở rộng */
+.expandableContent.expanded::after {
+  opacity: 0;
+}
+
+/* Nút Xem thêm */
+.expandButton {
+  margin-top: 20px;
+  border: 1px solid #ddd;
+  color: #444;
+  background: #fff;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 8px 24px;
+  height: auto;
+}
+
+.expandButton:hover {
+  border-color: #a10000;
+  color: #a10000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(161, 0, 0, 0.1);
+}
+
+/* Icon xoay khi mở rộng */
+.expandButton :global(.anticon) {
+  transition: transform 0.4s ease;
+  margin-left: 8px;
+}
+
+.expanded ~ div .expandButton :global(.anticon) {
+  transform: rotate(180deg);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 991px) {
+  .expandableContent {
+    max-height: 400px; /* Giảm chiều cao trên tablet */
+  }
+}
+
+@media (max-width: 767px) {
+  .expandableContent {
+    max-height: 300px; /* Giảm thêm trên mobile */
+  }
+
+  .expandableContent::after {
+    height: 80px; /* Gradient ngắn hơn */
+  }
+
+  .expandButton {
+    width: 100%;
+    font-size: 15px;
+    padding: 10px 0;
+  }
+}

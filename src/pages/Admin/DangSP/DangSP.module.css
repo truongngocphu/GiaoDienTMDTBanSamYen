@@ -1,0 +1,67 @@
+.crudPage {
+  /* Layout này sẽ nằm trong .content của AdminLayout */
+}
+
+/* --- Header của Trang --- */
+.pageHeader {
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+/* Nút Thêm Mới Rực Rỡ */
+.addButton {
+  background: var(--primary-red, #e73030);
+  border-color: var(--primary-red, #e73030);
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(231, 48, 48, 0.3);
+  transition: all 0.3s ease;
+}
+.addButton:hover {
+  background: var(--dark-red, #a10000) !important;
+  border-color: var(--dark-red, #a10000) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 48, 48, 0.4);
+}
+
+/* --- Thanh Lọc & Tìm kiếm --- */
+.filterControls {
+  margin-bottom: 24px;
+}
+
+/* --- Bảng --- */
+.crudTable :global(.ant-table-thead > tr > th) {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #4b5563;
+}
+.crudTable :global(.ant-table-tbody > tr:hover > td) {
+  background-color: #fcfcfc;
+}
+
+/* Cột thông tin (Chỉ Tên) */
+.itemName {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Cột hành động */
+.actionButton {
+  font-size: 16px;
+  color: #6b7280;
+  transition: color 0.3s;
+}
+.actionButton:hover {
+  color: #1890ff; /* Màu xanh dương cho Edit */
+}
+
+/* Ghi đè để nút Xóa luôn màu đỏ khi hover */
+:global(.ant-btn-dangerous.ant-btn-text:not(:disabled):hover) {
+  color: #ff4d4f;
+  background-color: transparent;
+}

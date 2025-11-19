@@ -1,0 +1,118 @@
+/* --- 1. SLIDER CHÍNH --- */
+.bannerWrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden; /* Quan trọng để giữ mọi thứ bên trong */
+}
+
+/* Container cho mỗi slide */
+.slideContainer {
+  width: 100%;
+  /* Chiều cao có thể thay đổi tùy ảnh, 
+     sử dụng padding-top theo tỉ lệ ảnh nếu muốn giữ tỉ lệ cố định */
+  line-height: 0; /* Xóa khoảng trống thừa dưới ảnh */
+}
+
+.slideImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover; /* Đảm bảo ảnh che phủ toàn bộ slide */
+}
+
+/* Slide 2 mẫu (để bạn thấy hiệu ứng) */
+.slide2 {
+  background-color: var(--primary-red, #c70b0b); /* Dùng màu đỏ từ header */
+  height: 100%;
+  min-height: 400px; /* Chiều cao tối thiểu */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  line-height: 1.5;
+}
+
+/* Tùy chỉnh dấu chấm của Antd Carousel */
+.slider :global(.ant-carousel .slick-dots li button) {
+  background-color: rgba(255, 255, 255, 0.5);
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+.slider :global(.ant-carousel .slick-dots li.slick-active button) {
+  background-color: white;
+  width: 10px; /* Chấm active to hơn chút */
+  height: 10px;
+}
+.slider :global(.ant-carousel .slick-dots) {
+  bottom: 50px; /* Đẩy chấm lên trên thanh marquee */
+}
+
+/* --- 2. THANH CHỮ CHẠY (MARQUEE) --- */
+.tickerWrapper {
+  background-color: #a40906; /* Màu đen như trong ảnh */
+  color: white;
+  padding: 15px 0;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap; /* Giữ tất cả text trên 1 hàng */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.tickerContent {
+  display: flex; /* Dùng flex để các item xếp hàng */
+  will-change: transform; /* Tối ưu hóa hiệu suất animation */
+
+  /* Áp dụng animation */
+  animation: marquee 30s linear infinite;
+}
+
+.tickerItem {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 25px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-transform: uppercase;
+  flex-shrink: 0; /* Ngăn các item bị co lại */
+}
+
+/* Định nghĩa Keyframes cho chữ chạy */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Di chuyển sang trái đúng bằng 50% tổng chiều dài 
+       (vì ta đã lặp mảng 2 lần) */
+    transform: translateX(-50%);
+  }
+}
+
+/* --- 3. RESPONSIVE --- */
+@media (max-width: 767px) {
+  .slide2 {
+    min-height: 250px;
+  }
+
+  /* Đẩy chấm xuống thấp hơn trên mobile */
+  .slider :global(.ant-carousel .slick-dots) {
+    bottom: 40px;
+  }
+
+  .tickerWrapper {
+    padding: 10px 0;
+  }
+
+  .tickerItem {
+    font-size: 12px;
+    margin: 0 15px;
+  }
+
+  /* Tăng tốc độ chạy trên mobile vì màn hình nhỏ hơn */
+  .tickerContent {
+    animation-duration: 20s;
+  }
+}

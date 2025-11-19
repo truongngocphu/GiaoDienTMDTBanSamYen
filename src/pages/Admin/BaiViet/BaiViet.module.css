@@ -1,0 +1,443 @@
+/* === Container & Header === */
+.container {
+  padding: 24px;
+  background-color: #ffffff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+}
+
+.searchBar {
+  width: 300px;
+}
+
+/* === Grid & Cards === */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+  font-size: 16px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* === BaiVietCard === */
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.cardCover {
+  height: 200px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.cardContent {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.statusTag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-weight: 600;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 54px;
+}
+
+.cardDescription {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 12px;
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.tagsContainer {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.metaInfo {
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.creatorName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.postDate {
+  font-size: 12px;
+  color: #888;
+}
+
+.deleteIcon {
+  color: #ff4d4f;
+}
+
+/* === Pagination === */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* ========================================= */
+/* 🎨 MODAL DESIGN - MODERN & BEAUTIFUL */
+/* ========================================= */
+
+/* Modal Header Custom */
+.modalHeader {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: -24px -24px 24px -24px;
+  padding: 24px 24px;
+  border-radius: 8px 8px 0 0;
+}
+
+.modalTitle {
+  color: #ffffff !important;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalTitle::before {
+  content: "✨";
+  font-size: 24px;
+}
+
+/* Form Styling */
+.modalForm {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.modalForm::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modalForm::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.modalForm::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.modalForm::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Form Labels */
+.modalForm .ant-form-item-label > label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.modalForm .ant-form-item-label > label::before {
+  content: none !important;
+}
+
+.modalForm .ant-form-item-required::before {
+  content: "* ";
+  color: #ff4d4f;
+  margin-right: 4px;
+}
+
+/* Input Fields */
+.modalForm .ant-input,
+.modalForm .ant-input-textarea textarea,
+.modalForm .ant-select-selector {
+  border-radius: 8px !important;
+  border: 1.5px solid #e0e0e0 !important;
+  transition: all 0.3s ease;
+}
+
+.modalForm .ant-input:hover,
+.modalForm .ant-input-textarea textarea:hover,
+.modalForm .ant-select-selector:hover {
+  border-color: #667eea !important;
+}
+
+.modalForm .ant-input:focus,
+.modalForm .ant-input-textarea textarea:focus,
+.modalForm .ant-select-focused .ant-select-selector {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* AI Section */
+.aiSection {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 2px dashed #667eea;
+}
+
+.aiSectionTitle {
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.aiSectionTitle::before {
+  content: "🤖";
+  font-size: 20px;
+}
+
+.aiPromptInput {
+  margin-bottom: 12px;
+}
+
+.aiGenerateBtn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+  height: 40px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.aiGenerateBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4) !important;
+}
+.uploadArea {
+  border: 2px dashed #d9d9d9;
+  border-radius: 12px;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.uploadArea:hover {
+  border-color: #667eea;
+  background: #f5f7ff;
+}
+
+.anhBiaUploader {
+  width: 100%;
+}
+
+.anhBiaUploader .ant-upload-select {
+  width: 100% !important;
+  height: 220px !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.anhBiaUploader img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.uploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #8c8c8c;
+}
+
+.uploadPlaceholder .anticon {
+  font-size: 48px;
+  color: #667eea;
+  margin-bottom: 12px;
+}
+
+.uploadPlaceholder div {
+  font-size: 14px;
+}
+
+/* CKEditor Container */
+.editorContainer {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.editorContainer:focus-within {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.editorContainer .ck-editor__editable {
+  min-height: 300px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Tags */
+.modalForm .ant-tag {
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* Footer Buttons */
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.cancelBtn {
+  border-radius: 8px !important;
+  height: 40px;
+  font-weight: 500;
+  border: 1.5px solid #d9d9d9 !important;
+  transition: all 0.3s ease;
+}
+
+.cancelBtn:hover {
+  border-color: #667eea !important;
+  color: #667eea !important;
+}
+
+.submitBtn {
+  border-radius: 8px !important;
+  height: 40px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #e73030 0%, #a10000 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(231, 48, 48, 0.3);
+  transition: all 0.3s ease;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(231, 48, 48, 0.4) !important;
+}
+
+/* Add Button */
+.addButton {
+  background: linear-gradient(135deg, #e73030 0%, #a10000 100%) !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: 8px !important;
+  height: 40px;
+  box-shadow: 0 4px 12px rgba(231, 48, 48, 0.3);
+  transition: all 0.3s ease;
+}
+
+.addButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 48, 48, 0.4) !important;
+}
+
+/* Loading Overlay */
+.loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modalTitle {
+    font-size: 18px;
+  }
+
+  .anhBiaUploader .ant-upload-select {
+    height: 180px !important;
+  }
+
+  .editorContainer .ck-editor__editable {
+    min-height: 200px;
+  }
+}

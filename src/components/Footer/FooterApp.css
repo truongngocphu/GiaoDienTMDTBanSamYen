@@ -1,0 +1,44 @@
+.footer-newsletter {
+  background: linear-gradient(180deg, #8B0000, #630000);
+  padding: 60px 20px;
+  color: #fff;
+}
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-newsletter-left h2 {
+  margin-bottom: 16px;
+}
+.newsletter-input {
+  display: flex;
+  max-width: 480px;
+  gap: 8px;
+}
+.newsletter-btn {
+  background: #FFD700;
+  color: #8B0000;
+  border: none;
+  font-weight: 600;
+}
+.footer-social a svg path {
+  fill: #fff;
+  transition: fill 0.3s;
+}
+.footer-social a:hover svg path {
+  fill: #FFD700;
+}
+.footer-logo { height: 90px; margin-bottom: 24px; }
+.footer-info .footer-icon { color: #FFD700; font-size: 22px; margin-right: 8px; }
+.footer-cert img { height: 80px; border-radius: 6px; border: 1px solid #ddd; }
+.footer-links-col { display: flex; gap: 48px; }
+.footer-link { display: block; color: #555; margin-bottom: 6px; font-size: 15px; }
+.footer-phone { font-size: 28px; font-weight: 700; color: #8B0000; margin-bottom: 16px; }
+.footer-support div { color: #555; margin-bottom: 6px; }
+.footer-payment img { height: 36px; margin-right: 16px; }
+.footer-map { background: #8B0000; color: #fff; padding: 50px 20px; }
+.footer-copy { text-align: center; padding-bottom: 24px; font-size: 15px; }

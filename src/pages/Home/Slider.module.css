@@ -1,0 +1,74 @@
+/* Wrapper bên ngoài, có thể có nền xám để làm nổi bật slider */
+.wrapper {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 0 0 25px 0;
+}
+
+/* Container 1400px căn giữa */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px; /* Padding cho màn hình mobile */
+}
+
+/* Tùy chỉnh Antd Carousel */
+.slider :global(.slick-list) {
+  /* Bo góc cho toàn bộ slider */
+  border-radius: 12px;
+  overflow: hidden;
+  /* Đổ bóng nhẹ như trong ảnh */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Mỗi slide */
+.slideItem {
+  line-height: 0; /* Xóa khoảng trống thừa dưới ảnh */
+}
+
+/* Ảnh bên trong slide */
+.slideImage {
+  width: 100%;
+  display: block;
+
+  /* QUAN TRỌNG: Đặt chiều cao cố định
+     Nếu các ảnh có tỉ lệ khác nhau, slider sẽ bị "nhảy" 
+     nếu không có chiều cao cố định.
+  */
+  height: 400px; /* Bạn có thể điều chỉnh chiều cao này */
+  object-fit: cover; /* Đảm bảo ảnh lấp đầy, không bị méo */
+  object-position: center; /* Căn ảnh ở giữa */
+}
+
+/* --- Tùy chỉnh dấu chấm --- */
+.slider :global(.slick-dots) {
+  bottom: 15px; /* Đẩy dấu chấm lên 1 chút */
+}
+
+.slider :global(.slick-dots li button) {
+  background: #ffffff; /* Màu chấm không active */
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.slider :global(.slick-dots li.slick-active button) {
+  background: #a10000; /* Màu chấm active (màu đỏ sẫm) */
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+}
+
+/* --- Responsive --- */
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 24px 0;
+  }
+
+  /* Giảm chiều cao slider trên mobile */
+  .slideImage {
+    height: 200px;
+  }
+}

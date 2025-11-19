@@ -1,0 +1,406 @@
+:root {
+  --primary-red: #a10000;
+  --text-dark: #333;
+  --primary-red-light: #fff2f2; /* 👈 Nền đỏ nhạt cho active/hover */
+}
+
+.wrapper {
+  background-color: #ffffff;
+  padding: 40px 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.breadcrumbs {
+  font-size: 18px;
+  color: #888;
+  margin-bottom: 24px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.breadcrumbs a {
+  color: #555;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease; /* 👈 Hiệu ứng */
+}
+.breadcrumbs a:hover {
+  color: var(--primary-red);
+  text-decoration: underline; /* 👈 Thêm gạch chân */
+}
+.breadcrumbs span:last-of-type {
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* --- Nút Lọc trên Mobile --- */
+.mobileFilterButton {
+  display: none;
+  width: 100%;
+  margin-bottom: 24px;
+  height: 40px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.mobileFilterButton:hover {
+  background: #f9f9f9;
+  border-color: #ccc;
+  color: var(--primary-red);
+}
+
+/* --- Sidebar (Cột Trái) --- */
+.sidebarWidget {
+  background: #fff;
+  border: 2px solid #a10000; /* 👈 Viền mờ hơn */
+  border-radius: 4px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.clearFilterButton {
+  width: 100%;
+  margin-bottom: 16px;
+  font-weight: 500;
+  /* (Antd 'danger' và 'ghost' sẽ tự xử lý màu) */
+}
+
+.widgetTitle {
+  background: var(--primary-red);
+  color: white;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.widgetContent {
+  padding: 16px;
+}
+
+/* =================================== */
+/* === CẬP NHẬT: CSS MENU ĐẸP HƠN === */
+/* =================================== */
+.categoryMenu {
+  border: none !important;
+}
+
+/* Tiêu đề SubMenu (VD: Nhân Sâm Hàn Quốc) */
+.categoryMenu :global(.ant-menu-submenu-title) {
+  font-weight: bold;
+  color: var(--text-dark) !important;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+/* Mục con (VD: Cao sâm) */
+.categoryMenu :global(.ant-menu-item) {
+  font-size: 14px;
+  padding-left: 24px !important;
+  transition: all 0.2s ease;
+}
+
+/* --- Hiệu ứng HOVER (cho cả cha và con) --- */
+.categoryMenu :global(.ant-menu-item:not(.ant-menu-item-selected):hover),
+.categoryMenu :global(.ant-menu-submenu-title:hover) {
+  background-color: var(--primary-red-light) !important;
+  color: var(--primary-red) !important;
+}
+
+/* --- Hiệu ứng ACTIVE (Khi chọn mục con) --- */
+.categoryMenu :global(.ant-menu-item-selected) {
+  color: var(--primary-red) !important;
+  background-color: var(--primary-red-light) !important;
+  font-weight: 700; /* 👈 In đậm */
+}
+.categoryMenu :global(.ant-menu-item-selected::after) {
+  border-right: 3px solid var(--primary-red);
+}
+
+/* --- Hiệu ứng ACTIVE (Cho SubMenu cha) --- */
+/* Khi một mục con được chọn, SubMenu cha cũng đổi màu */
+.categoryMenu :global(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
+  color: var(--primary-red) !important;
+  font-weight: 700; /* 👈 In đậm */
+}
+
+/* =================================== */
+/* === CẬP NHẬT: CSS BỘ LỌC ĐẸP HƠN === */
+/* =================================== */
+
+.filterGroup :global(.ant-radio-wrapper) {
+  display: block;
+  margin-bottom: 12px;
+  margin-left: 0 !important;
+  transition: color 0.3s ease;
+}
+
+/* Khi hover vào chữ của Radio */
+.filterGroup :global(.ant-radio-wrapper:hover span:last-child) {
+  color: var(--primary-red);
+}
+
+/* =================================== */
+/* --- (CSS CÒN LẠI GIỮ NGUYÊN) --- */
+/* =================================== */
+
+/* --- Nội dung chính (Cột Phải) --- */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 16px;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary-red);
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 20px;
+}
+
+.sortSelect {
+  width: 220px;
+  flex-shrink: 0;
+}
+.sortSelect:global(.ant-select:hover .ant-select-selector) {
+  border-color: var(--primary-red) !important;
+}
+.sortSelect:global(.ant-select-focused .ant-select-selector) {
+  border-color: var(--primary-red) !important;
+  box-shadow: 0 0 0 2px rgba(161, 0, 0, 0.1) !important;
+}
+
+/* --- CSS SKELETON & GRID --- */
+.productCardSkeleton {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+}
+.productCardSkeleton :global(.ant-card-body) {
+  padding: 16px !important;
+}
+.skeletonImage {
+  width: 100% !important;
+  height: 250px !important;
+  border-radius: 8px 8px 0 0;
+}
+.skeletonImage :global(.ant-skeleton-image) {
+  width: 100%;
+  height: 100%;
+}
+.productCardSkeleton :global(.ant-skeleton-paragraph) {
+  margin-top: 24px;
+}
+
+.emptyWrapper {
+  padding: 60px 0;
+  width: 100%;
+}
+
+/* Phân trang */
+.paginationWrapper {
+  margin-top: 32px;
+  text-align: center;
+}
+.paginationWrapper :global(.ant-pagination-item-active) {
+  border-color: var(--primary-red) !important;
+  background-color: var(--primary-red) !important;
+}
+.paginationWrapper :global(.ant-pagination-item-active a) {
+  color: white !important;
+}
+.paginationWrapper :global(.ant-pagination-item:hover) {
+  border-color: var(--primary-red);
+}
+.paginationWrapper :global(.ant-pagination-item:hover a) {
+  color: var(--primary-red);
+}
+.paginationWrapper :global(.ant-pagination-options-quick-jumper input:focus),
+.paginationWrapper :global(.ant-pagination-options-quick-jumper input:hover) {
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 2px rgba(161, 0, 0, 0.1);
+}
+
+/* Mô tả ở cuối */
+.descriptionBox {
+  margin-top: 40px;
+  padding: 24px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  color: #555;
+  line-height: 1.7;
+}
+.descriptionBox h3,
+.descriptionBox h4 {
+  color: var(--text-dark);
+  font-size: 18px;
+  font-weight: 600;
+}
+.descriptionBox ul,
+.descriptionBox ol {
+  padding-left: 20px;
+}
+.descriptionBox p {
+  margin-bottom: 10px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+  .desktopSidebar {
+    display: none !important;
+  }
+  .mobileFilterButton {
+    display: block !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .pageTitle {
+    font-size: 20px;
+  }
+  .sortSelect {
+    width: 100%;
+  }
+  .skeletonImage {
+    height: 180px !important;
+  }
+}
+
+.txtRadio {
+  font-weight: 500;
+  display: block; /* 👈 Đảm bảo mỗi radio 1 dòng */
+  margin-bottom: 12px;
+  margin-left: 0 !important;
+  padding: 4px 8px; /* 👈 Thêm padding */
+  border-radius: 4px; /* 👈 Thêm bo góc */
+  transition: all 0.3s ease;
+}
+
+/* --- KHI HOVER (chưa chọn) --- */
+.txtRadio:hover {
+  color: var(--primary-red);
+}
+
+/* --- CẬP NHẬT: KHI ĐƯỢC CHỌN (ACTIVE) --- */
+.txtRadio:global(.ant-radio-wrapper-checked) {
+  color: var(--primary-red) !important;
+  font-weight: 700; /* 👈 In đậm */
+}
+/* --- 1. CSS cho Thẻ Bao Ngoài (.descriptionBox) --- */
+.descriptionBox {
+  /* Đây là CSS cho chính cái <div> của bạn */
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.75; /* Tăng khoảng cách dòng cho dễ đọc */
+  color: #333;
+
+  /* Đảm bảo hình ảnh không bị tràn ra ngoài */
+  overflow-wrap: break-word;
+}
+
+/* ==================================================
+  2. CSS cho Nội dung HTML bên trong (Dùng :global()) 
+==================================================
+*/
+
+/* --- CSS cho Chữ (p, h2, ul...) --- */
+.descriptionBox :global(p) {
+  margin-bottom: 1.2em; /* Khoảng cách giữa các đoạn văn */
+}
+
+.descriptionBox :global(h1),
+.descriptionBox :global(h2),
+.descriptionBox :global(h3) {
+  font-weight: 600;
+  color: #222;
+  margin-top: 1.8em;
+  margin-bottom: 0.8em;
+}
+.descriptionBox :global(h2) {
+  font-size: 1.8rem;
+}
+.descriptionBox :global(h3) {
+  font-size: 1.5rem;
+}
+
+.descriptionBox :global(ul),
+.descriptionBox :global(ol) {
+  padding-left: 24px;
+  margin-bottom: 1.2em;
+}
+
+.descriptionBox :global(li) {
+  margin-bottom: 0.5em;
+}
+
+.descriptionBox :global(blockquote) {
+  border-left: 4px solid #a10000; /* Màu thương hiệu của bạn */
+  padding-left: 20px;
+  margin: 24px 0;
+  font-style: italic;
+  color: #555;
+  background-color: #f7f9fc;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* --- (Quan trọng) CSS cho Ảnh bên trong --- */
+
+/* CKEditor thường bọc ảnh trong <figure class="image">.
+  Chúng ta sẽ CSS cho <figure> để căn chỉnh và tạo khoảng cách.
+*/
+.descriptionBox :global(figure.image) {
+  margin-top: 2em;
+  margin-bottom: 2em;
+  text-align: center; /* Mặc định căn giữa ảnh */
+}
+
+/* CSS cho chính thẻ <img> bên trong */
+.descriptionBox :global(figure.image img) {
+  max-width: 100%; /* Đảm bảo ảnh luôn responsive */
+  height: auto;
+  border-radius: 12px; /* Bo góc đẹp mắt */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ */
+}
+
+/* Hỗ trợ các style căn lề của CKEditor 
+  (nếu người dùng căn trái hoặc phải trong editor)
+*/
+.descriptionBox :global(figure.image-style-align-left) {
+  float: left;
+  margin-right: 1.5em;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  max-width: 50%; /* Ảnh căn lề chỉ chiếm 50% */
+}
+
+.descriptionBox :global(figure.image-style-align-right) {
+  float: right;
+  margin-left: 1.5em;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  max-width: 50%;
+}
+
+/* Xóa float sau khi dùng (clear-fix) */
+.descriptionBox :global(p:has(+ figure.image-style-align-left)),
+.descriptionBox :global(p:has(+ figure.image-style-align-right)) {
+  clear: both;
+}

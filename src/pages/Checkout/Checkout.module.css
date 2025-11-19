@@ -1,0 +1,309 @@
+:root {
+  --color-promo-bg: #fff8e6; /* Nền vàng nhạt */
+  --color-promo-border: #ffecd1; /* Viền vàng nhạt */
+  --color-promo-title: #ffa900; /* Màu text tiêu đề (vàng cam) */
+  --color-icon-bg: #1890ff; /* Nền icon % (xanh dương) */
+  --text-dark: #333;
+  --text-light: #555;
+}
+
+/* --- Wrapper & Container --- */
+.wrapper {
+  background-color: #f5f5f5;
+  padding: 40px 0;
+  /* min-height: 100vh; */
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+}
+
+/* --- 1. CỘT TRÁI (GIỎ HÀNG) --- */
+.cartHeader {
+  color: #555;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.cartItem {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 0;
+}
+.cartItem:last-child {
+  border-bottom: none;
+}
+
+.productDetails {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.removeIcon {
+  color: #999;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+.removeIcon:hover {
+  color: #e73030;
+}
+.productImage {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+}
+.productInfo {
+  flex: 1;
+}
+.productInfo a {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+}
+.productInfo a:hover {
+  color: #a10000;
+}
+
+.price,
+.subtotal {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+.quantityInput {
+  width: 80px;
+}
+
+.cartActions {
+  margin-top: 24px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 24px;
+  gap: 16px;
+}
+.continueButton {
+  border-color: #a10000;
+  color: #a10000;
+  font-weight: 500;
+}
+.updateButtonWrapper {
+  text-align: right;
+}
+.updateButton {
+  background-color: #a10000;
+  border-color: #a10000;
+  font-weight: 500;
+}
+.updateButton:hover {
+  background-color: #c70b0b;
+  border-color: #c70b0b;
+}
+
+/* --- 2. CỘT PHẢI (TÓM TẮT) --- */
+.summaryCard {
+  background: #ffffff; /* Nền xanh nhạt */
+}
+.summaryTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 16px;
+}
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 16px;
+}
+.summaryLine.total {
+  font-weight: bold;
+  font-size: 18px;
+  color: #333;
+  border-top: 1px dashed #ccc;
+  padding-top: 16px;
+}
+.checkoutButton {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #2b499b; /* Màu xanh đậm */
+  border-color: #2b499b;
+}
+.checkoutButton:hover {
+  background: #3a5fcc !important;
+  border-color: #3a5fcc !important;
+}
+
+/* Box Khuyến mãi */
+.promoBox {
+  background: var(--color-promo-bg);
+  border: 1px solid var(--color-promo-border);
+  border-radius: 8px;
+  padding: 16px !important;
+  max-width: 500px !important;
+  margin: 20px 0;
+}
+.promoTitle {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--color-promo-title);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  user-select: none; /* 🚫 Chặn bôi đen */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.promoTitle :global(.anticon) {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.promoList {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+  user-select: none; /* 🚫 Chặn bôi đen */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.promoList li {
+  display: flex; /* Xếp icon và text cạnh nhau */
+  gap: 12px; /* Khoảng cách giữa icon và text */
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.promoList li:last-child {
+  margin-bottom: 0;
+}
+
+.couponIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; /* Kích thước icon như ảnh */
+  height: 24px;
+  background: var(--color-icon-bg);
+  color: white;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: bold;
+  flex-shrink: 0; /* Không bị co lại */
+  margin-top: 2px; /* Căn chỉnh với dòng text đầu tiên */
+}
+
+.promoText {
+  flex: 1; /* Chiếm hết không gian còn lại */
+}
+.promoText strong {
+  color: var(--text-dark); /* Màu đậm hơn cho mã code */
+}
+
+/* Box Mã ưu đãi */
+.couponBox {
+  margin-top: 24px;
+}
+.couponTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+.couponInput {
+  border-radius: 4px;
+}
+.applyButton {
+  width: 100%;
+  margin-top: 10px;
+  background: #e0e0e0;
+  border: none;
+  color: #777;
+  font-weight: 500;
+}
+.applyButton:hover {
+  background: #d5d5d5 !important;
+  color: #555 !important;
+}
+
+/* --- 3. RESPONSIVE --- */
+/* Ẩn header bảng trên mobile */
+.cartHeader {
+  display: none;
+}
+.mobileLabel {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  /* Hiện header bảng trên desktop */
+  .cartHeader {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 16px;
+  }
+  .productDetails {
+    /* Cho icon xóa xuống dưới ảnh */
+    position: relative;
+    padding-left: 25px; /* Khoảng trống cho nút X */
+  }
+  .removeIcon {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .productInfo a {
+    font-size: 14px;
+  }
+
+  /* Hiện label mobile */
+  .mobileLabel {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .price,
+  .subtotal {
+    font-size: 15px;
+  }
+
+  .cartActions {
+    flex-direction: column-reverse; /* Đảo 2 nút */
+  }
+  .updateButtonWrapper {
+    text-align: left;
+  }
+  .continueButton,
+  .updateButton {
+    width: 100%;
+  }
+}

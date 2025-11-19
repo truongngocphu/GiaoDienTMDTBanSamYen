@@ -1,0 +1,694 @@
+:root {
+  --primary-red: #a10000;
+  --primary-red-light: #fff2f2;
+}
+
+/* --- Wrapper & Container --- */
+.wrapper {
+  background-color: #f5f5f5;
+  padding: 40px 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* --- Card (Base) --- */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 1. Sidebar (Cột trái) --- */
+.sidebarCard {
+  padding: 0; /* Xóa padding để menu sát viền */
+  overflow: hidden; /* Bo góc header */
+}
+
+.profileHeader {
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+.profileHeader :global(.ant-avatar) {
+  margin-bottom: 12px;
+  border: 3px solid #f0f0f0;
+}
+.profileName {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.sidebarMenu {
+  border-right: 0 !important; /* Xóa viền của Antd Menu */
+  padding: 8px;
+}
+.sidebarMenu :global(.ant-menu-item) {
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+  border-radius: 8px;
+  margin: 4px 0 !important;
+  width: 100%;
+}
+.sidebarMenu :global(.ant-menu-item-icon) {
+  font-size: 16px;
+}
+.sidebarMenu :global(.ant-menu-item-selected) {
+  background-color: var(--primary-red-light) !important;
+  color: var(--primary-red) !important;
+  /* Gạch đỏ bên phải */
+  border-right: 3px solid var(--primary-red) !important;
+}
+
+/* --- 2. Nội dung chính (Cột phải) --- */
+.contentCard {
+  padding: 32px 40px;
+}
+.tabTitle {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 24px 0;
+  padding-bottom: 16px;
+  /* border-bottom: 1px solid #f0f0f0; */
+}
+
+/* --- Tab 1: Thông tin --- */
+.avatarCol {
+  text-align: center;
+}
+.uploadButton {
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.editButton,
+.saveButton {
+  background-color: var(--primary-red);
+  border-color: var(--primary-red);
+}
+.editButton:hover,
+.saveButton:hover {
+  background-color: #c70b0b !important;
+  border-color: #c70b0b !important;
+}
+
+/* --- Tab 2: Lịch sử đơn hàng --- */
+.orderTable :global(.ant-table-thead > tr > th) {
+  background-color: #f9f9f9;
+  font-weight: 600;
+}
+.orderTable :global(.ant-table-tbody > tr:hover > td) {
+  background-color: #fafafa;
+}
+
+/* --- Hiệu ứng Fade (Chuyển tab) --- */
+.fadeEnter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.fadeEnterActive {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+.fadeExit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fadeExitActive {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 300ms ease-in, transform 300ms ease-in;
+}
+
+/* =================================================== */
+/* === CSS CHO DRAWER CHI TIẾT ĐƠN HÀNG === */
+/* =================================================== */
+
+.orderDrawer :global(.ant-drawer-header) {
+  border-bottom: 1px solid #f0f0f0;
+}
+.orderDrawer :global(.ant-drawer-title) {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.orderDetails {
+  padding-top: 10px;
+}
+.orderDetails p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.orderDetails p strong {
+  color: #333;
+  min-width: 160px; /* Căn lề cho đẹp */
+  display: inline-block;
+  font-weight: 600;
+}
+
+.detailTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.detailProductList {
+  /* Container cho các card sản phẩm */
+}
+
+/* Card cho từng sản phẩm */
+.detailProductCard {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #f9f9f9;
+  border: 1px solid #f0f0f0;
+}
+
+.detailProductImage {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.detailProductInfo {
+  flex: 1; /* Chiếm hết không gian còn lại */
+}
+
+.detailProductName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.detailProductQty {
+  font-size: 13px;
+  color: #888;
+}
+
+.detailProductPrice {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-red);
+  white-space: nowrap;
+  padding-left: 10px;
+}
+
+/* Tổng tiền cuối cùng */
+.detailTotal {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #333;
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+}
+.centerhaiben {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+  .sidebarCard {
+    margin-bottom: 24px;
+  }
+  .contentCard {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contentCard {
+    padding: 16px;
+  }
+  .tabTitle {
+    font-size: 18px;
+  }
+}
+/* === 📱 Responsive cho Drawer chi tiết đơn hàng === */
+@media (max-width: 767px) {
+  .orderDrawer :global(.ant-drawer-content-wrapper) {
+    width: 100% !important;
+  }
+
+  .orderDetails {
+    padding: 8px;
+  }
+
+  .orderDetails p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .orderDetails p strong {
+    min-width: 120px;
+    font-size: 14px;
+  }
+
+  .detailTitle {
+    font-size: 15px;
+    padding-top: 16px;
+    margin-top: 20px;
+  }
+
+  /* Card sản phẩm */
+  .detailProductCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .detailProductImage {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .detailProductInfo {
+    width: 100%;
+  }
+
+  .detailProductName {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .detailProductQty {
+    font-size: 13px;
+  }
+
+  .detailProductPrice {
+    align-self: flex-end;
+    font-size: 15px;
+    color: var(--primary-red);
+    margin-top: 4px;
+  }
+
+  /* Tóm tắt đơn */
+  .detailSummary {
+    margin-top: 12px;
+  }
+
+  .detailTotal {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 15px;
+    gap: 4px;
+  }
+
+  .detailTotal {
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+  }
+
+  /* Drawer tiêu đề */
+  .orderDrawer :global(.ant-drawer-title) {
+    font-size: 16px !important;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  /* Nút đóng Drawer */
+  .orderDrawer :global(.ant-drawer-close) {
+    top: 8px;
+    right: 8px;
+  }
+}
+/* =============================== */
+/* 📱 RESPONSIVE TABLE TRONG MOBILE */
+/* =============================== */
+
+@media (max-width: 767px) {
+  .orderTableWrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .orderTableWrapper :global(.ant-table) {
+    min-width: 600px !important;
+  }
+
+  /* Căn giữa + giảm font để đỡ chật */
+  .orderTableWrapper :global(.ant-table-thead > tr > th),
+  .orderTableWrapper :global(.ant-table-tbody > tr > td) {
+    font-size: 13px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  /* Chỉnh Tag cho gọn trên mobile */
+  .orderTableWrapper :global(.ant-tag) {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+}
+/* Card chính */
+.memberCard {
+  margin-top: 30px;
+  border-left: 5px solid #a10000;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(161, 0, 0, 0.08);
+}
+
+.memberCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(161, 0, 0, 0.15);
+}
+
+/* Tiêu đề card */
+.cardTitle {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 16px;
+  color: #1a1a1a;
+}
+
+.giftIcon {
+  color: #a10000;
+  margin-right: 8px;
+  font-size: 20px;
+  animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Nội dung card */
+.cardContent {
+  padding: 4px 0;
+}
+
+.infoRow {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.infoRow:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.infoRow:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.infoRow:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.label {
+  font-weight: 600;
+  color: #595959;
+  margin-right: 8px;
+}
+
+/* Tag styles */
+.rankTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  animation: scaleIn 0.4s ease-out;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.rankTag:hover {
+  transform: scale(1.05);
+}
+
+.currentRankTag {
+  background: linear-gradient(135deg, #ff4d4f 0%, #cf1322 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(207, 19, 34, 0.3);
+}
+
+.nextRankTag {
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.3);
+}
+
+.maxRankTag {
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+  color: #8b4500;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(255, 215, 0, 0.6);
+  }
+}
+
+/* Progress section */
+.progressSection {
+  margin-top: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+  border-radius: 12px;
+  border: 1px solid #ffebeb;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.moneyNeeded {
+  display: inline-block;
+  color: #ff4d4f;
+  font-weight: 700;
+  font-size: 18px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Progress bar container */
+.progressContainer {
+  margin-top: 16px;
+  position: relative;
+}
+
+.progressBar {
+  height: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4d4f 0%, #52c41a 100%);
+  border-radius: 12px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.progressText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+}
+
+/* Max rank celebration */
+.maxRankMessage {
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #fffbea 0%, #fff9e6 100%);
+  border-radius: 12px;
+  border: 2px solid #ffd700;
+  animation: celebrate 0.8s ease-out;
+}
+
+@keyframes celebrate {
+  0% {
+    transform: scale(0.9) rotate(-2deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.maxRankMessage::before {
+  content: "🎉";
+  display: block;
+  font-size: 48px;
+  margin-bottom: 8px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Discount badge */
+.discountBadge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #ff4d4f 0%, #a10000 100%);
+  color: white;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 8px;
+  box-shadow: 0 2px 8px rgba(161, 0, 0, 0.3);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .memberCard {
+    margin-top: 20px;
+  }
+
+  .progressSection {
+    padding: 16px;
+  }
+
+  .moneyNeeded {
+    font-size: 16px;
+  }
+}

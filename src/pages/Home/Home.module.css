@@ -1,0 +1,197 @@
+.wrapper {
+  width: 100%;
+  background-color: #ffffff; /* Nền trắng */
+  padding: 0 0 20px 0; /* Khoảng cách trên dưới */
+}
+
+/* Container 1400px căn giữa */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px; /* Padding cho màn hình mobile */
+}
+
+/* Kiểu dáng cho mỗi banner */
+.bannerCard {
+  display: block; /* Để <a> hoạt động như 1 khối */
+  border-radius: 12px; /* Bo góc như trong ảnh */
+  overflow: hidden; /* Đảm bảo ảnh bên trong cũng bị bo góc */
+  text-decoration: none;
+
+  /* Đổ bóng nhẹ nhàng */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+
+  /* Hiệu ứng chuyển động */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hiệu ứng hover nhô lên */
+.bannerCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Ảnh bên trong card */
+.bannerImage {
+  width: 100%;
+  height: auto;
+  display: block; /* Xóa khoảng trống thừa bên dưới ảnh */
+}
+
+/* --- Responsive --- */
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 24px 0; /* Giảm padding trên mobile */
+  }
+}
+
+/* giới thiệu */
+
+/* Container 1400px căn giữa */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Ảnh chính bên trái */
+.mainImage {
+  width: 100%;
+  height: auto;
+  border-radius: 12px; /* Bo góc cho đẹp */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Wrapper cho nội dung bên phải */
+.contentWrapper {
+  /* Mặc định có padding trái, sẽ bị xóa trên mobile */
+  padding-left: 24px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  background: linear-gradient(90deg, #a10000, #4a0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #a10000, #ff5656);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.text {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  background: linear-gradient(90deg, #a10000, #4a0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+.subtitle::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #a10000, #ff5656);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* --- Kiểu dáng cho 4 mục nổi bật --- */
+.featureItem {
+  display: flex;
+  align-items: flex-start; /* Icon căn trên cùng với text */
+  gap: 15px; /* Khoảng cách giữa icon và text */
+}
+
+/* Vòng tròn đỏ chứa icon */
+.iconWrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #a10000; /* Nền đỏ sẫm */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Không bị co lại */
+}
+
+/* Icon bên trong vòng tròn */
+.featureIcon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  /* Biến icon thành màu trắng */
+  filter: brightness(0) invert(1);
+}
+
+.featureText {
+  flex: 1;
+}
+
+.featureText h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 5px 0;
+}
+
+.featureText p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- Responsive --- */
+
+/* Khi layout xếp chồng (dưới 992px) */
+@media (max-width: 991px) {
+  .contentWrapper {
+    padding-left: 0; /* Xóa padding trái */
+    margin-top: 32px; /* Thêm khoảng cách với ảnh bên trên */
+  }
+}
+
+/* Tinh chỉnh cho mobile */
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 24px 0;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .subtitle {
+    font-size: 20px;
+  }
+  .featureText h4 {
+    font-size: 16px;
+  }
+  .featureText p {
+    font-size: 14px;
+  }
+}

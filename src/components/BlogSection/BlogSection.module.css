@@ -1,0 +1,171 @@
+.wrapper {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 0 0 20px 0;
+}
+
+/* Container 1400px căn giữa */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Tiêu đề của mỗi cột */
+.sectionTitle {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  /* Thêm đường gạch chân đỏ cho đẹp */
+  border-bottom: 2px solid #a10000;
+}
+
+/* --- Card Bài Viết Nổi Bật (Lớn) --- */
+.featuredPostCard {
+  display: block;
+  text-decoration: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.featuredPostCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.featuredImageWrapper {
+  width: 100%;
+  height: 280px; /* Chiều cao cố định cho ảnh */
+}
+.featuredImageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featuredContent {
+  padding: 16px;
+}
+.featuredContent h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+  /* Giới hạn 2 dòng */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.featuredContent p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+  /* Giới hạn 3 dòng */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* --- Danh Sách Bài Viết Nhỏ --- */
+.postList {
+  margin-top: 24px;
+}
+
+.smallPostCard {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Khoảng cách giữa ảnh và text */
+  text-decoration: none;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #e0e0e0;
+}
+.smallPostCard:last-child {
+  border-bottom: none; /* Bỏ gạch chân cho bài cuối */
+  margin-bottom: 0;
+}
+
+.smallImage {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0; /* Không bị co lại */
+}
+
+.smallContent h5 {
+  font-size: 15px;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+  transition: color 0.3s ease;
+  /* Giới hạn 3 dòng */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.smallPostCard:hover h5 {
+  color: #a10000; /* Đổi màu khi hover */
+}
+
+/* --- Nút "Xem tất cả" --- */
+.seeMoreButton {
+  display: inline-block;
+  width: 100%; /* Kéo dãn 100% cột */
+  text-align: center;
+  margin-top: 24px;
+  padding: 10px;
+  border: 1px solid #a10000;
+  border-radius: 8px;
+  color: #a10000;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.seeMoreButton:hover {
+  background-color: #a10000;
+  color: white;
+}
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+  /* Cho 2 cột gần nhau hơn trên tablet */
+  .container :global(.ant-row) {
+    row-gap: 32px !important;
+  }
+  .sectionTitle {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 24px 0;
+  }
+  .sectionTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .featuredImageWrapper {
+    height: 200px; /* Giảm chiều cao ảnh */
+  }
+  .smallImage {
+    width: 100px;
+    height: 70px;
+  }
+}

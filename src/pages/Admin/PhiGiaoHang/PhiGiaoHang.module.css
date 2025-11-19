@@ -1,0 +1,67 @@
+.wrapper {
+  padding: 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: #333;
+  font-weight: 600;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table :global(.ant-table-thead > tr > th) {
+  background-color: #fafafa !important;
+  font-weight: 600;
+  text-align: center;
+}
+
+.table :global(.ant-table-tbody > tr:hover > td) {
+  background-color: #f5f7ff !important;
+  transition: background-color 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.addButton {
+  background: var(--primary-red, #e73030);
+  border-color: var(--primary-red, #e73030);
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(231, 48, 48, 0.3);
+  transition: all 0.3s ease;
+}
+.addButton:hover {
+  background: var(--dark-red, #a10000) !important;
+  border-color: var(--dark-red, #a10000) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 48, 48, 0.4);
+}

@@ -1,0 +1,332 @@
+/* Biến màu chính (Lấy từ màu đỏ thương hiệu của bạn) */
+:root {
+  --primary-red: #e73030;
+  --dark-red: #a10000;
+  --logo-yellow: #f0b90b;
+  --primary-red-light: #fff2f2; /* 👈 Nền đỏ nhạt cho active */
+
+  /* --- CẬP NHẬT: Màu cho Sidebar sáng --- */
+  --sidebar-bg: #ffffff; /* 👈 Nền trắng */
+  --sidebar-bg-hover: #f8fafc; /* 👈 Nền xám nhạt (Slate-50) */
+  --sidebar-text: #444; /* 👈 Chữ xám đậm */
+  --sidebar-text-active: var(--primary-red); /* 👈 Chữ đỏ khi active */
+
+  /* Màu cho Content (Giữ nguyên) */
+  --content-bg: #f8fafc;
+  --border-color: #e2e8f0;
+}
+
+/* ====== 1. Layout Tổng thể ====== */
+.adminLayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--content-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====== 2. Sidebar (Desktop) ====== */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar-bg); /* 👈 CẬP NHẬT NỀN */
+  color: var(--sidebar-text); /* 👈 CẬP NHẬT MÀU CHỮ */
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  transition: width 0.3s ease;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.05);
+  z-index: 1001;
+  border-right: 1px solid var(--border-color); /* 👈 Thêm viền phải */
+}
+
+.sidebarMenuWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 130vh;
+}
+
+/* --- CẬP NHẬT: Logo đổi thành ảnh + text --- */
+.sidebarLogo {
+  display: flex; /* 👈 THÊM: Sắp xếp theo hàng ngang */
+  align-items: center; /* 👈 THÊM: Căn giữa theo chiều dọc */
+  gap: 10px; /* 👈 THÊM: Khoảng cách giữa ảnh và chữ */
+
+  padding: 16px 20px; /* 👈 CẬP NHẬT: Điều chỉnh padding */
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.logoImage {
+  height: 40px; /* 👈 CẬP NHẬT: Đặt chiều cao cố định */
+  width: 40px; /* 👈 CẬP NHẬT: Đặt chiều rộng cố định */
+  object-fit: contain;
+  border-radius: 4px; /* (Tùy chọn) */
+}
+/* --- THÊM MỚI: CSS cho text logo --- */
+.logoTextAdmin {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark-red);
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* --- CẬP NHẬT: CSS cho Antd <Menu> (Theme Light) --- */
+.sidebarMenu {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--sidebar-bg) !important; /* 👈 Nền trắng */
+  border-right: 0 !important;
+  padding: 0 16px;
+}
+
+/* Ghi đè màu nền Antd */
+.sidebarMenu :global(.ant-menu-light), /* 👈 Đổi sang light */
+.sidebarMenu :global(.ant-menu-sub.ant-menu-inline) {
+  background: var(--sidebar-bg) !important; /* 👈 Nền trắng */
+}
+
+/* Tất cả các mục (item và submenu title) */
+.sidebarMenu :global(.ant-menu-item),
+.sidebarMenu :global(.ant-menu-submenu-title) {
+  color: var(--sidebar-text) !important; /* 👈 Chữ xám đậm */
+  font-weight: 500;
+  font-size: 15px !important;
+  border-radius: 8px;
+  margin-bottom: 6px !important;
+  width: 100%;
+}
+
+/* Icon */
+.sidebarMenu :global(.anticon) {
+  font-size: 16px !important;
+  color: #555; /* 👈 Màu icon */
+}
+
+/* Hiệu ứng Hover */
+.sidebarMenu :global(.ant-menu-item:not(.ant-menu-item-selected):hover),
+.sidebarMenu :global(.ant-menu-submenu-title:hover) {
+  background-color: var(--sidebar-bg-hover) !important; /* 👈 Nền xám nhạt */
+  color: var(--sidebar-text-active) !important; /* 👈 Chữ đỏ */
+}
+/* Icon khi hover */
+.sidebarMenu
+  :global(.ant-menu-item:not(.ant-menu-item-selected):hover .anticon),
+.sidebarMenu :global(.ant-menu-submenu-title:hover .anticon) {
+  color: var(--sidebar-text-active) !important; /* 👈 Icon đỏ */
+}
+
+/* --- CẬP NHẬT: Hiệu ứng Active (RỰC RỠ) cho Theme Light --- */
+.sidebarMenu :global(.ant-menu-item-selected) {
+  background: var(--primary-red-light) !important; /* 👈 Nền đỏ nhạt */
+  color: var(--primary-red) !important; /* 👈 Chữ đỏ */
+  font-weight: 600;
+  /* Giữ hiệu ứng "Glow" màu đỏ */
+  box-shadow: 0 0 15px rgba(231, 48, 48, 0.3);
+  /* Giữ gạch chỉ màu vàng */
+  border-right: 3px solid var(--logo-yellow);
+}
+/* Icon khi active */
+.sidebarMenu :global(.ant-menu-item-selected .anticon) {
+  color: var(--primary-red) !important; /* 👈 Icon đỏ */
+}
+
+/* Tùy chỉnh SubMenu */
+.sidebarMenu :global(.ant-menu-submenu-arrow) {
+  color: var(--sidebar-text);
+}
+.sidebarMenu :global(.ant-menu-submenu-title:hover .ant-menu-submenu-arrow) {
+  color: var(--sidebar-text-active);
+}
+
+/* =================================== */
+/* --- (CSS CÒN LẠI GIỮ NGUYÊN) --- */
+/* =================================== */
+
+/* ====== 3. Main Wrapper (Topbar + Content) ====== */
+.mainWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ====== 4. Topbar ====== */
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.topbarContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.mobileMenuButton {
+  display: none;
+  font-size: 20px;
+  color: #333;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbarBtn {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  height: 40px !important;
+  width: 40px !important;
+  color: #555 !important;
+  font-size: 18px !important;
+  transition: all 0.2s ease-in-out !important;
+}
+.topbarBtn:hover {
+  background: #f1f5f9 !important;
+  color: var(--primary-red) !important;
+}
+.topbarRight :global(.ant-badge .ant-badge-count) {
+  background-color: var(--primary-red);
+  box-shadow: none;
+}
+
+.topbarAvatar {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+.topbarAvatar:hover {
+  transform: scale(1.1);
+  border-color: var(--primary-red);
+}
+
+/* Dropdown Thông báo */
+.notificationDropdown {
+  width: 350px;
+  max-height: 400px;
+  overflow-y: auto;
+  background-color: #fff;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08) !important;
+}
+.notificationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.notificationHeader h4 {
+  margin: 0;
+  font-size: 16px;
+}
+.notificationItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.notificationItem:hover {
+  background-color: #f7f7f7;
+}
+.notificationItemContent {
+  display: flex;
+  flex-direction: column;
+}
+.notificationItemName {
+  font-weight: 600;
+  color: #333;
+}
+.notificationItemText {
+  font-size: 13px;
+  color: #666;
+}
+.notificationEmpty {
+  padding: 20px;
+  text-align: center;
+}
+
+/* ====== 5. Content Area ====== */
+.content {
+  flex: 1;
+  padding: 24px;
+  background: var(--content-bg);
+}
+
+/* ====== 6. Responsive (Mobile) ====== */
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+  .mobileMenuButton {
+    display: block;
+  }
+  .logo {
+    display: none;
+  }
+  .topbar {
+    padding: 12px 16px;
+  }
+}
+
+/* CSS cho Drawer Mobile */
+.mobileDrawer :global(.ant-drawer-body) {
+  padding: 0;
+  background: var(--sidebar-bg); /* 👈 Nền trắng */
+}
+
+.mobileDrawer .sidebarMenuWrapper {
+  height: 100%;
+}
+.mobileDrawer .sidebarMenu {
+  padding: 0 16px;
+}
+
+/* ===============================================
+=== CẬP NHẬT: CSS THANH CUỘN (SCROLLBAR) CHO NỀN SÁNG ===
+===============================================
+*/
+
+.sidebarMenu::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebarMenu::-webkit-scrollbar-track {
+  background: var(--sidebar-bg); /* 👈 Nền trắng */
+  border-radius: 10px;
+}
+.sidebarMenu::-webkit-scrollbar-thumb {
+  background-color: #c1c1c1; /* 👈 Màu xám nhạt */
+  border-radius: 10px;
+  border: 1px solid var(--sidebar-bg);
+}
+.sidebarMenu::-webkit-scrollbar-thumb:hover {
+  background-color: #a8a8a8; /* 👈 Màu xám đậm hơn */
+}

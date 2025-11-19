@@ -1,0 +1,95 @@
+.wrapper {
+  width: 100%;
+  padding: 40px 0;
+  background: #fff;
+}
+
+.container {
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* --- GRID LAYOUT CHUẨN TMĐT --- */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* --- SEE MORE --- */
+.seeMoreWrapper {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.seeMoreButton {
+  padding: 10px 22px;
+  background: #d40000;
+  color: #fff;
+  font-size: 15px;
+  border-radius: 6px;
+  display: inline-block;
+  transition: 0.25s ease;
+}
+
+.seeMoreButton:hover {
+  background: #b30000;
+}
+
+/* --- SKELETON LOADING --- */
+.skeletonCard {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  overflow: hidden;
+  padding: 10px;
+  animation: fade 1.2s infinite;
+}
+
+.skeletonImg {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #eee;
+  border-radius: 10px;
+}
+
+.skeletonText {
+  height: 16px;
+  background: #e3e3e3;
+  margin-top: 12px;
+  border-radius: 4px;
+}
+
+.skeletonTextSmall {
+  height: 12px;
+  background: #e8e8e8;
+  margin-top: 8px;
+  width: 60%;
+  border-radius: 4px;
+}
+
+@keyframes fade {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .gridContainer {
+    gap: 14px;
+  }
+}

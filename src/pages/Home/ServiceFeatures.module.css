@@ -1,0 +1,65 @@
+.wrapper {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 30px 0;
+}
+
+/* Container 1400px căn giữa */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px; /* Padding cho màn hình mobile */
+}
+
+/* Kiểu dáng cho mỗi mục */
+.featureItem {
+  display: flex;
+  align-items: center; /* Căn giữa icon và text theo chiều dọc */
+  gap: 15px; /* Khoảng cách giữa icon và text */
+}
+
+.iconWrapper {
+  flex-shrink: 0; /* Ngăn icon bị co lại */
+}
+
+.icon {
+  width: 60px; /* Kích thước icon */
+  height: 60px;
+  object-fit: contain;
+}
+
+.contentWrapper {
+  flex-grow: 1; /* Phần text chiếm hết không gian còn lại */
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 5px 0;
+}
+
+.description {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 24px 0;
+  }
+}
+
+/* Khi chỉ có 1 cột (xs={24}) trên mobile */
+@media (max-width: 575px) {
+  .featureItem {
+    /* Xếp icon lên trên, text ở dưới */
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}

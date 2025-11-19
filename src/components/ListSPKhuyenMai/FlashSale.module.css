@@ -1,0 +1,310 @@
+/* --- Biến màu --- */
+:root {
+  --primary-red: #a10000; /* Màu nền đỏ sẫm của wrapper */
+  --text-dark: #333;
+  --text-price: #e73030;
+  --progress-bg: #fdd8d8; /* Nền mờ của thanh progress */
+  --progress-fill: #ff8a00; /* Màu cam của thanh progress */
+}
+
+/* --- Lớp bao ngoài (Nền đỏ sẫm) --- */
+.wrapper {
+  background-color: var(--primary-red);
+  padding: 24px 0;
+}
+
+/* --- Container 1400px căn giữa --- */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* --- 1. HEADER --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.countdownText {
+  font-size: 14px;
+  margin-right: 12px;
+}
+.timeBox {
+  background-color: #333;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 4px;
+}
+.timeLabel {
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+/* --- 2. SLIDER & SẢN PHẨM --- */
+
+/* THAY ĐỔI: Sử dụng padding-right để tạo khoảng cách giữa các slide */
+.slideItem {
+  padding: 20px 0; /* Khoảng cách 20px giữa các Card */
+}
+/* THÊM MỚI: Xóa padding-right cho slide cuối cùng để không bị thừa khoảng trống */
+.slideItem:last-child {
+  padding-right: 0;
+}
+
+/* Tùy chỉnh Antd Card */
+.productCard {
+  border-radius: 8px;
+  overflow: hidden;
+  border: none;
+  /* THAY ĐỔI: Thêm transition cho hiệu ứng mượt mà hơn */
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+  cursor: pointer; /* Thêm con trỏ chuột */
+  margin-left: 15px;
+}
+
+/* THÊM MỚI: Hiệu ứng hover cho Card */
+.productCard:hover {
+  transform: translateY(-8px); /* Nhô lên 8px */
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* Đổ bóng nhẹ */
+}
+
+.productCard :global(.ant-card-body) {
+  padding: 16px !important;
+}
+
+/* Tùy chỉnh Badge giảm giá */
+.discountBadge :global(.ant-ribbon-text) {
+  font-weight: bold;
+}
+
+.productImage {
+  width: 100%;
+  height: 200px; /* hơi cao để hiển thị sản phẩm rõ hơn */
+  object-fit: contain;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+  padding: 15px 0;
+}
+
+/* Hiệu ứng hover mượt mà */
+.productCard:hover .productImage {
+  transform: scale(1.05);
+}
+
+.productName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dark);
+  /* Kỹ thuật giới hạn 2 dòng */
+  height: 3.2em;
+  line-height: 1.6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.rating :global(.ant-rate-star) {
+  font-size: 14px; /* Thu nhỏ sao */
+}
+
+.priceWrapper {
+  margin-top: 10px;
+}
+.oldPrice {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 14px;
+}
+.newPrice {
+  color: var(--text-price);
+  font-size: 20px;
+  font-weight: bold;
+  display: block;
+  margin-top: 2px;
+}
+
+/* --- Thanh "Đã bán" tùy chỉnh --- */
+.saleProgressWrapper {
+  margin-top: 12px;
+}
+/* Chữ "Đang mở bán" */
+.saleProgressWrapper > span {
+  font-size: 12px;
+  color: #555;
+  font-weight: 500;
+}
+.saleProgress {
+  background-color: var(--progress-bg);
+  border-radius: 10px;
+  height: 20px;
+  overflow: hidden;
+  position: relative; /* Quan trọng để căn giữa text */
+  margin-top: 5px;
+}
+.saleProgressInner {
+  /* Thanh chạy bên trong */
+  background: linear-gradient(90deg, #ff8a00, #ffb800);
+  height: 100%;
+  border-radius: 10px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1; /* Nằm dưới text */
+}
+.soldText {
+  /* Text "Đã bán" */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* Căn giữa tuyệt đối */
+  color: var(--primary-red);
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  z-index: 2; /* Nằm trên thanh chạy */
+}
+
+/* --- 3. RESPONSIVE --- */
+@media (max-width: 992px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .countdown {
+    margin-top: 15px;
+  }
+  .timeBox {
+    font-size: 16px;
+    padding: 4px 6px;
+  }
+  /* Giảm khoảng cách giữa các slide trên tablet */
+  .slideItem {
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 20px;
+  }
+  .countdownText {
+    font-size: 12px;
+  }
+  .timeBox {
+    font-size: 14px;
+    padding: 3px 5px;
+  }
+  .timeLabel {
+    font-size: 11px;
+    margin-right: 4px;
+  }
+  .productImage {
+    height: 160px; /* Giảm chiều cao ảnh trên mobile */
+  }
+  .productName {
+    font-size: 14px;
+    height: 3em;
+    line-height: 1.5em;
+  }
+  .newPrice {
+    font-size: 18px;
+  }
+  .soldText {
+    font-size: 11px;
+  }
+  /* Giảm khoảng cách giữa các slide trên mobile */
+  .slideItem {
+    padding-right: 10px;
+  }
+}
+
+/* Định vị 2 nút */
+.slider :global(.slick-prev),
+.slider :global(.slick-next) {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  font-size: 24px;
+  color: #ffffff;
+  border-radius: 50%;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.slider :global(.slick-prev) {
+  /* Đẩy nút < ra ngoài lề trái 1 chút */
+  left: -15px;
+}
+
+.slider :global(.slick-next) {
+  /* Đẩy nút > ra ngoài lề phải 1 chút */
+  right: -15px;
+}
+
+/* Hiệu ứng hover */
+.slider :global(.slick-prev:hover),
+.slider :global(.slick-next:hover) {
+  color: #acacac;
+  font-size: 20px;
+}
+
+/* CSS cho icon mũi tên bên trong */
+.slider :global(.slick-prev::before),
+.slider :global(.slick-next::before) {
+  font-family: "anticon";
+  font-size: 22px; /* Kích thước icon */
+  color: #333; /* Đảm bảo màu icon */
+  opacity: 1;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 767px) {
+  /* Ẩn 2 nút trên mobile (vì đã có thể vuốt) */
+  .slider :global(.slick-prev),
+  .slider :global(.slick-next) {
+    display: none !important;
+  }
+}
+
+.rating {
+  margin-bottom: 10px;
+}
+.rating :global(.ant-rate-star) {
+  font-size: 14px;
+}
+.rating :global(.ant-rate-star-full .anticon) {
+  color: #fadb14 !important;
+}

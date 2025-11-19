@@ -1,0 +1,187 @@
+.wrapper {
+  width: 100%;
+  background-color: #fff;
+  padding: 60px 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  background: linear-gradient(90deg, #a10000, #4a0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #a10000, #ff5656);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* --- Filter Tabs --- */
+.filterTabs {
+  margin-bottom: 30px;
+}
+
+.filterButton {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+.filterButton img {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  object-fit: contain;
+}
+
+.filterButton.active {
+  background-color: #a10000;
+  color: #fff;
+  border-color: #a10000;
+}
+
+/* --- Hàng 1 + 2 --- */
+.rowsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.rowSection {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* --- Banner --- */
+.bannerCol {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.bannerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.bannerCol:hover .bannerImage {
+  transform: scale(1.05);
+}
+
+/* --- Danh sách sản phẩm (4 sản phẩm / hàng) --- */
+.productCol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* --- Nút xem thêm --- */
+.seeMoreWrapper {
+  text-align: center;
+}
+
+.seeMoreButton {
+  display: inline-block;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #a10000;
+  border: 2px solid #a10000;
+  border-radius: 30px;
+  background: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.seeMoreButton:hover {
+  background-color: #a10000;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+  .rowSection {
+    grid-template-columns: 1fr;
+  }
+  .productCol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bannerImage {
+    height: 220px;
+  }
+}
+
+@media (max-width: 575px) {
+  .productCol {
+    grid-template-columns: 1fr;
+  }
+}
+
+.productGrid {
+  /* Class bọc ngoài cho Row */
+}
+
+/* --- Skeleton Card (Loading) --- */
+.productCardSkeleton {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+}
+.productCardSkeleton :global(.ant-card-body) {
+  padding: 16px !important;
+}
+
+/* Skeleton cho ảnh */
+.skeletonImage {
+  width: 100% !important;
+  height: 200px !important; /* 👈 Chiều cao của ảnh */
+  border-radius: 8px 8px 0 0;
+}
+.skeletonImage :global(.ant-skeleton-image) {
+  width: 100%;
+  height: 100%;
+}
+
+/* Skeleton cho text */
+.productCardSkeleton :global(.ant-skeleton-paragraph) {
+  margin-top: 16px;
+}
+
+/* --- Wrapper cho Empty (Rỗng) --- */
+.emptyWrapper {
+  padding: 60px 0;
+  width: 100%;
+}

@@ -1,0 +1,357 @@
+/* Biến màu chính (lấy gần đúng từ ảnh) */
+:root {
+  --primary-red: #a40906;
+  --dark-red: #a40906;
+  --logo-yellow: #f0b90b;
+  --text-dark: #333;
+  --text-light: #555;
+}
+
+.footerWrapper {
+  background-color: #f5f5f5;
+  /* Màu nền chung */
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* === LỚP CONTAINER CHÍNH === */
+.footerContainer {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* ====== 1. THANH ĐĂNG KÝ (Đỏ) ====== */
+.footerTop {
+  background-image: linear-gradient(to bottom,
+      var(--primary-red),
+      var(--dark-red));
+  padding: 24px 0;
+  color: white;
+}
+
+.subscribeInput {
+  width: 90%;
+}
+
+/* Nút Đăng ký màu vàng */
+.subscribeInput :global(.ant-btn-primary) {
+  background-color: var(--logo-yellow);
+  color: var(--dark-red);
+  font-weight: bold;
+  border: none;
+  height: 48px;
+}
+
+.subscribeInput :global(.ant-btn-primary:hover) {
+  background-color: #ffdd40;
+}
+
+.subscribeInput :global(.ant-input) {
+  height: 38px;
+}
+
+.socialLinks {
+  width: 90%;
+  justify-content: flex-end;
+}
+
+.socialText {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.socialIcon {
+  color: white;
+  font-size: 32px;
+  transition: opacity 0.3s;
+}
+
+.socialIcon:hover {
+  opacity: 0.8;
+}
+
+.socialIconImage {
+  height: 32px;
+  width: 32px;
+  border-radius: 4px;
+  /* Bo góc nhẹ cho icon Zalo */
+}
+
+/* ====== 2. NỘI DUNG CHÍNH (Trắng) ====== */
+.footerMain {
+  background-color: white;
+  padding: 48px 0;
+  color: var(--text-light);
+}
+
+.logoText {
+  color: var(--logo-yellow);
+  font-size: 40px;
+  font-weight: bold;
+  margin: 0 0 16px 0;
+  font-family: Arial, sans-serif;
+  /* Lấy màu từ logo thật */
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.1));
+}
+
+.footerCol p {
+  margin-bottom: 12px;
+}
+
+.footerCol p strong {
+  color: var(--text-dark);
+}
+
+.badgeImage {
+  height: 80px;
+}
+
+.footerTitle {
+  font-size: 18px;
+  color: var(--text-dark);
+  font-weight: 700;
+  margin-bottom: 16px;
+  margin-top: 12px;
+  /* Thêm khoảng cách giữa các nhóm link */
+}
+
+.footerLinkList {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.footerLinkList li {
+  margin-bottom: 10px;
+}
+
+.footerLinkList li a {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.footerLinkList li a:hover {
+  color: var(--primary-red);
+  text-decoration: underline;
+}
+
+.supportHotline {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-red);
+  margin-bottom: 12px;
+}
+
+.footerCol a {
+  color: var(--primary-red);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.paymentIcon {
+  height: 30px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+/* ====== 3. THANH COPYRIGHT (Đỏ) ====== */
+.footerBottom {
+  background-image: linear-gradient(to bottom,
+      var(--primary-red),
+      var(--dark-red));
+  color: #eee;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.footerBottom p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ====== 4. RESPONSIVE ====== */
+@media (max-width: 992px) {
+  .socialLinks {
+    margin-top: 20px;
+    justify-content: flex-start;
+    /* Căn trái trên mobile */
+  }
+}
+
+@media (max-width: 767px) {
+  .logoText {
+    font-size: 32px;
+  }
+
+  .footerMain {
+    padding: 32px 0;
+  }
+}
+
+.iconconnect {
+  height: 75px;
+  width: 75px;
+  border-radius: 4px;
+}
+
+.footer-newsletter {
+  background: linear-gradient(180deg, #8B0000, #630000);
+  padding: 60px 20px;
+  color: #fff;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-newsletter-left h2 {
+  margin-bottom: 16px;
+}
+
+.newsletter-input {
+  display: flex;
+  max-width: 480px;
+  gap: 8px;
+}
+
+.newsletter-btn {
+  background: #FFD700;
+  color: #8B0000;
+  border: none;
+  font-weight: 600;
+}
+
+.footer-social a svg path {
+  fill: #fff;
+  transition: fill 0.3s;
+}
+
+.footer-social a:hover svg path {
+  fill: #FFD700;
+}
+
+.footer-logo {
+  height: 90px;
+  margin-bottom: 24px;
+}
+
+.footer-info .footer-icon {
+  color: #FFD700;
+  font-size: 22px;
+  margin-right: 8px;
+}
+
+.footer-cert img {
+  height: 80px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.footer-links-col {
+  display: flex;
+  gap: 48px;
+}
+
+.footer-link {
+  display: block;
+  color: #555;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.footer-phone {
+  font-size: 28px;
+  font-weight: 700;
+  color: #8B0000;
+  margin-bottom: 16px;
+}
+
+.footer-support div {
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.footer-payment img {
+  height: 36px;
+  margin-right: 16px;
+}
+
+.footer-map {
+  background: #8B0000;
+  color: #fff;
+  padding: 50px 20px;
+}
+
+.footer-copy {
+  text-align: center;
+  padding-bottom: 24px;
+  font-size: 15px;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.socialText {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ddd;
+}
+
+/* Container icon */
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+  transition: 0.25s ease;
+}
+
+.socialIcon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ICON IMAGE chuẩn */
+.iconconnect {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  /* giữ nguyên tỷ lệ icon */
+  display: block;
+}
+
+.footerLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 15px;
+  color: #eee;
+}
+
+.lineIcon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}

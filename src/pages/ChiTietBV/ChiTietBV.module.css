@@ -1,0 +1,372 @@
+/* --- Container chính --- */
+.container {
+  max-width: 1200px; /* Container rộng hơn */
+  margin: 32px auto;
+  padding: 0 16px;
+  font-family: "Inter", sans-serif;
+}
+
+/* === LAYOUT 2 CỘT === */
+.mainLayout {
+  display: grid;
+  grid-template-columns: 1fr; /* Mặc định 1 cột (mobile) */
+  gap: 32px;
+}
+
+/* === CỘT NỘI DUNG CHÍNH (Trái) === */
+.contentCol {
+  width: 100%;
+  min-width: 0; /* Fix lỗi flexbox/grid overflow */
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 16px;
+}
+.breadcrumb a {
+  color: #555;
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: #a10000;
+}
+.breadcrumb span {
+  margin: 0 8px;
+}
+.breadcrumb span:last-child {
+  color: #a10000;
+  font-weight: 500;
+}
+
+.postTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.2;
+  margin: 16px 0;
+}
+
+.shortDescription {
+  font-size: 1.2rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.metaHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.metaInfo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+.metaAuthor {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+.metaDate {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.coverImage {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  background-color: #f0f0f0;
+}
+
+/* --- Nội dung bài viết (Article Body) --- */
+.articleBody {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #333;
+}
+/* (Các style :global() cho h2, p, img... giữ nguyên như file trước) */
+.articleBody :global(h2),
+.articleBody :global(h3) {
+  font-weight: 600;
+  color: #222;
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+}
+.articleBody :global(h2) {
+  font-size: 1.8rem;
+}
+.articleBody :global(h3) {
+  font-size: 1.5rem;
+}
+.articleBody :global(p) {
+  margin-bottom: 1.2em;
+}
+.articleBody :global(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 24px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.articleBody :global(ul),
+.articleBody :global(ol) {
+  padding-left: 24px;
+  margin-bottom: 1.2em;
+}
+.articleBody :global(li) {
+  margin-bottom: 0.5em;
+}
+.articleBody :global(a) {
+  color: #a10000;
+  text-decoration: none;
+}
+.articleBody :global(a:hover) {
+  text-decoration: underline;
+}
+.articleBody :global(blockquote) {
+  border-left: 4px solid #a10000;
+  padding-left: 20px;
+  margin: 24px 0;
+  font-style: italic;
+  color: #555;
+  background-color: #f7f9fc;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* --- Tags (Cuối bài) --- */
+.tagsSection {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.tagsLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+.tagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tagsContainer a {
+  text-decoration: none;
+}
+
+/* === CỘT SIDEBAR (Phải) === */
+.sidebarCol {
+  width: 100%;
+}
+
+.sidebarSticky {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebarBox {
+  width: 100%;
+  background: #f7f9fc;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #f0f0f0;
+}
+
+.sidebarTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Box Tác giả */
+.authorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.authorName {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  margin-top: 12px;
+}
+.authorRole {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Box Chia sẻ */
+.shareBox {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.shareIcon {
+  font-size: 1.5rem;
+  transition: transform 0.2s ease;
+}
+.shareIcon:hover {
+  transform: scale(1.2);
+}
+
+/* === BÀI VIẾT LIÊN QUAN (Slider) === */
+.relatedSection {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #f0f0f0;
+}
+.relatedTitle {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24px;
+}
+.relatedCard {
+  display: block;
+  text-decoration: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.relatedCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.relatedCardImage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.relatedCardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.relatedCardContent {
+  padding: 16px;
+}
+.relatedCardTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+/* Skeleton Slider */
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* CSS cho SWIPER */
+.swiperContainer {
+  padding-bottom: 40px !important;
+}
+.relatedSection :global(.swiper-pagination-bullet-active) {
+  background-color: #a10000 !important;
+}
+.relatedSection :global(.swiper-button-next),
+.relatedSection :global(.swiper-button-prev) {
+  color: #a10000 !important;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.relatedSection :global(.swiper-button-next::after),
+.relatedSection :global(.swiper-button-prev::after) {
+  font-size: 16px !important;
+  font-weight: 800;
+}
+
+/* === Empty State (404) === */
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  min-height: 300px;
+}
+.emptyState h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #a10000;
+  margin: 0;
+}
+.emptyState p {
+  font-size: 1.1rem;
+  color: #555;
+  margin: 16px 0;
+}
+.emptyState a {
+  color: #a10000;
+  font-weight: 500;
+  text-decoration: none;
+}
+.emptyState a:hover {
+  text-decoration: underline;
+}
+
+/* === RESPONSIVE === */
+@media (min-width: 992px) {
+  /* Bật layout 2 cột trên Desktop */
+  .mainLayout {
+    grid-template-columns: 1fr 320px; /* Cột nội dung co dãn, sidebar 320px */
+  }
+}
+
+@media (max-width: 991px) {
+  /* Trên Tablet, sidebar dời lên trên cùng */
+  .mainLayout {
+    display: flex;
+    flex-direction: column-reverse; /* Đẩy sidebar lên trên */
+  }
+  .sidebarCol {
+    max-width: 500px; /* Thu hẹp sidebar 1 chút */
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .postTitle {
+    font-size: 2rem;
+  } /* Giảm size chữ */
+  .shortDescription {
+    font-size: 1.1rem;
+  }
+  .articleBody {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .relatedGrid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .relatedSection :global(.swiper-button-next),
+  .relatedSection :global(.swiper-button-prev) {
+    display: none; /* Ẩn nút slider trên mobile */
+  }
+}
